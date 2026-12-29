@@ -16,11 +16,11 @@ Windows · Linux &nbsp; / &nbsp; Tauri 2 · Rust · React
   <source media="(prefers-color-scheme: light)" srcset="resources/readme/screenshot-light.png">
   <img src="resources/readme/screenshot-light.png" alt="DevToolSpace 执行流程界面：项目列表、构建与部署步骤、脚本编辑器和执行配置。">
 </picture>
-
+</div>
 DevToolSpace 将本地命令、文件传输和 SSH 命令编排成可重复运行的流程。配置好构建、上传、发布和检查步骤后，选择目标服务器即可执行，在同一个窗口查看输出、发送交互输入和管理运行记录。
 
 ## ✨ 特性
-
+<div align="center">
 <table>
 <tr>
 <td width="50%" valign="top"><b>本地与远程</b><br>支持本地命令、SSH 远端命令、文件上传和下载。可单独执行一个步骤，也可运行整条流程。</td>
@@ -35,6 +35,8 @@ DevToolSpace 将本地命令、文件传输和 SSH 命令编排成可重复运�
 <td width="50%" valign="top"><b>脚本与终端</b><br>语法高亮、多行编辑、自动换行；运行时查看输出、发送交互输入，选中文字后通过右键或 Ctrl+C 复制。</td>
 </tr>
 </table>
+</div>
+
 ## 📦 下载
 
 在仓库的 **Releases** 页面选择对应系统的安装包。支持 Windows 和 Linux。
@@ -87,8 +89,7 @@ npm run tauri dev
 
 只预览界面可运行 `npm run dev`。浏览器模式使用模拟执行结果，实际运行命令需要桌面版。
 
-<details>
-<summary>Linux 依赖、打包和插件开发命令</summary>
+Linux 依赖、打包和插件开发命令
 
 Ubuntu / Debian 基础开发包：
 
