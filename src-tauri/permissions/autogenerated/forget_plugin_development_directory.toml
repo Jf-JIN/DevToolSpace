@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-forget-plugin-development-directory"
+description = "Enables the forget_plugin_development_directory command without any pre-configured scope."
+commands.allow = ["forget_plugin_development_directory"]
+
+[[permission]]
+identifier = "deny-forget-plugin-development-directory"
+description = "Denies the forget_plugin_development_directory command without any pre-configured scope."
+commands.deny = ["forget_plugin_development_directory"]

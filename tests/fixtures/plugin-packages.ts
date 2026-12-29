@@ -1,0 +1,11 @@
+import pyinstallerPack from '../../plugins/pyinstaller/plugin.generated.json' with { type: 'json' };
+import nuitkaPack from '../../plugins/nuitka/plugin.generated.json' with { type: 'json' };
+import cryptoPack from '../../plugins/crypto-tools/plugin.generated.json' with { type: 'json' };
+import { CORE_PERMISSIONS } from '../../src/plugin-sdk/permissions.ts';
+import { parsePluginPackage } from '../../src/plugin-sdk/package.ts';
+export { storageProbe } from './storage-probe.ts';
+export { legacyPackage } from './plugin-legacy.ts';
+const permissions = Object.keys(CORE_PERMISSIONS);
+export const pyinstaller = parsePluginPackage(pyinstallerPack, permissions);
+export const nuitka = parsePluginPackage(nuitkaPack, permissions);
+export const cryptoTools = parsePluginPackage(cryptoPack, permissions);

@@ -1,0 +1,10 @@
+[package]
+name = "runtime"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+dts-core = { package = "core", path = "../core" }
+tokio = { workspace = true }
+tokio-util = { workspace = true }
+serde = { workspace = true }

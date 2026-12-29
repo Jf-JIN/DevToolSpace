@@ -1,0 +1,11 @@
+{
+  "id": "example.command-notes",
+  "name": "Command Notes",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "author": "Your name",
+  "description": "Edit, remember and copy commands. No command execution.",
+  "icon": "icon.svg",
+  "contributes": { "navigation": [{ "id": "notes", "title": "Command Notes", "view": "main" }] },
+  "views": [{ "id": "main", "title": "Command Notes", "html": "index.html", "css": ["style.css"], "js": ["locales/en-US.js", "locales/zh-CN.js", "main.js"] }]
+}

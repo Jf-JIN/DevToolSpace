@@ -1,0 +1,6 @@
+[
+  { "name": "ui.navigation", "reason": "Show the React command editor in the right tool rail." },
+  { "name": "ui.clipboard", "reason": "Copy the command on request." },
+  { "name": "ui.window", "reason": "Open this plugin in a separate window." },
+  { "name": "storage", "reason": "Remember this plugin's command draft." }
+]

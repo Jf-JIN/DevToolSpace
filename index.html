@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="theme-color" content="#fff8f1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>html{background:#20232b}body{margin:0}</style>
+    <script>
+      try {
+        const saved = JSON.parse(localStorage.getItem('devtoolspace.themes.v1') || 'null');
+        const theme = saved?.themes?.find(item => item.id === saved.active);
+        if (theme) {
+          for (const [key, value] of Object.entries(theme.colors || {})) if (/^#[0-9a-f]{6}$/i.test(value)) document.documentElement.style.setProperty('--' + key, value);
+          document.documentElement.style.background = theme.colors.page;
+          document.documentElement.style.colorScheme = theme.id === 'night' ? 'dark' : 'light';
+        }
+      } catch { /* use the neutral startup background */ }
+    </script>
+    <title>DevToolSpace · 开发与部署工作台</title>
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

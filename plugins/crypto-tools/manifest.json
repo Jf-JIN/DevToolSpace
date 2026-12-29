@@ -1,0 +1,34 @@
+{
+  "id": "devtoolspace.crypto-tools",
+  "name": "加密与数据工具",
+  "version": "1.1.1",
+  "apiVersion": 1,
+  "author": "DevToolSpace",
+  "description": "本地摘要、HMAC、Argon2、AES、文件与文件夹哈希、随机数、时间转换和系统安全密钥模板。",
+  "icon": "icon.svg",
+  "contributes": {
+    "navigation": [
+      {
+        "id": "tools",
+        "title": "加密与数据工具",
+        "view": "main"
+      }
+    ],
+    "project": [],
+    "step": [],
+    "toolbar": []
+  },
+  "views": [
+    {
+      "id": "main",
+      "title": "加密与数据工具",
+      "html": "dist/index.html",
+      "css": [
+        "dist/plugin.css"
+      ],
+      "js": [
+        "dist/plugin.js"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-backend-cancel"
+description = "Enables the backend_cancel command without any pre-configured scope."
+commands.allow = ["backend_cancel"]
+
+[[permission]]
+identifier = "deny-backend-cancel"
+description = "Denies the backend_cancel command without any pre-configured scope."
+commands.deny = ["backend_cancel"]

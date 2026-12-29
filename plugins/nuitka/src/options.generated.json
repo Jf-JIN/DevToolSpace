@@ -1,0 +1,1544 @@
+{
+  "source": "nuitka--help.txt",
+  "sha256": "2568a1db1bc879486e5fbccbb6fb91f8a7bd4ec7712f5e99ab51f02ce0aafeb9",
+  "options": [
+    {
+      "key": "help",
+      "label": "命令帮助",
+      "group": "output",
+      "kind": "flag",
+      "hint": "show this help message and exit"
+    },
+    {
+      "key": "version",
+      "label": "版本信息",
+      "group": "output",
+      "kind": "flag",
+      "hint": "Show version information and important details for bug reports, then exit. Defaults to off."
+    },
+    {
+      "key": "mode",
+      "label": "编译模式",
+      "group": "output",
+      "kind": "choice",
+      "hint": " Mode in which to compile. \"accelerated\" runs in your Python installation and depends on it. \"standalone\" creates a folder with an executable contained to run it. \"onefile\" creates a single self extracting executable to deploy. \"app\" is \"onefile\" except on macOS where it creates an app bundle. \"app-dist\" is \"standalone\" except on macOS where it creates an app bundle. \"module\" makes an extension module from a single module and \"package\" compiles a whole package into an extension module. \"dll\" is currently under development and not for users yet. Default is 'accelerated'.",
+      "choices": [
+        "accelerated",
+        "standalone",
+        "onefile",
+        "app",
+        "app-dist",
+        "module",
+        "package",
+        "dll"
+      ]
+    },
+    {
+      "key": "python-flag",
+      "label": "Python 运行标志",
+      "group": "output",
+      "kind": "list",
+      "hint": "Python flags to use. Default is what you are using to run Nuitka, this enforces a specific mode. These are options that also exist to standard Python executable. Currently supported: \"-S\" (alias \"no_site\"), \"static_hashes\" (do not use hash randomization), \"no_warnings\" (do not give Python run time warnings), \"no_unraisable\" (do not give Python unraisable exception output), \"-O\" (alias \"no_asserts\"), \"no_docstrings\" (do not use doc strings), \"-u\" (alias \"unbuffered\"), \"isolated\" (do not load outside code), \"-P\" (alias \"safe_path\", do not used current directory in module search) and \"-m\" (package mode, compile as \"package.__main__\"). Default empty."
+    },
+    {
+      "key": "python-debug",
+      "label": "调试版 Python",
+      "group": "output",
+      "kind": "flag",
+      "hint": "Use debug version or not. Default uses what you are using to run Nuitka, most likely a non-debug version. Only for debugging and testing purposes."
+    },
+    {
+      "key": "python-for-scons",
+      "label": "SCons 使用的 Python",
+      "group": "output",
+      "kind": "text",
+      "hint": " When compiling with Python 3.4 provide the path of a Python binary to use for Scons. Otherwise Nuitka can use what you run Nuitka with, or find Python installation, e.g. from Windows registry. On Windows, a Python 3.5 or higher is needed. On non-Windows, a Python 2.6 or 2.7 will do as well.",
+      "path": "file"
+    },
+    {
+      "key": "main",
+      "label": "多入口文件",
+      "group": "output",
+      "kind": "list",
+      "hint": "If specified once, this takes the place of the positional argument, i.e. the filename to compile. When given multiple times, it enables \"multidist\" (see User Manual) it allows you to create binaries that depending on file name or invocation name.",
+      "path": "file"
+    },
+    {
+      "key": "project",
+      "label": "当前目录项目配置",
+      "group": "output",
+      "kind": "flag",
+      "hint": "Compile the project in the current directory by extracting configuration from it. Default is not to use it."
+    },
+    {
+      "key": "include-package",
+      "label": "包含整个包",
+      "group": "imports",
+      "kind": "list",
+      "hint": " Include a whole package. Give as a Python namespace, e.g. \"some_package.sub_package\" and Nuitka will then find it and include it and all the modules found below that disk location in the binary or extension module it creates, and make it available for import by the code. To avoid unwanted sub packages, e.g. tests you can e.g. do this \"--nofollow-import-to=*.tests\". Default empty."
+    },
+    {
+      "key": "include-module",
+      "label": "包含模块",
+      "group": "imports",
+      "kind": "list",
+      "hint": " Include a single module. Give as a Python namespace, e.g. \"some_package.some_module\" and Nuitka will then find it and include it in the binary or extension module it creates, and make it available for import by the code. Default empty."
+    },
+    {
+      "key": "include-plugin-directory",
+      "label": "额外代码目录",
+      "group": "imports",
+      "kind": "list",
+      "hint": " Include also the code found in that directory, considering as if they are each given as a main file. Overrides all other inclusion options. You ought to prefer other inclusion options, that go by names, rather than filenames, those find things through being in \"sys.path\". This option is for very special use cases only. Can be given multiple times. Default empty.",
+      "path": "directory"
+    },
+    {
+      "key": "include-plugin-files",
+      "label": "额外代码文件模式",
+      "group": "imports",
+      "kind": "list",
+      "hint": " Include into files matching the PATTERN. Overrides all other follow options. Can be given multiple times. Default empty."
+    },
+    {
+      "key": "recompile-extension-modules",
+      "label": "重编译扩展模块",
+      "group": "imports",
+      "kind": "list",
+      "hint": " Recompile extension module matching the PATTERN from source. Overrides all other decision logic except where Nuitka Package Configuration specifies \"never\" which we do for cases where it is known to not work. Can be given multiple times. Default empty."
+    },
+    {
+      "key": "follow-imports",
+      "label": "递归跟随导入",
+      "group": "imports",
+      "kind": "flag",
+      "hint": "Descend into all imported modules. Defaults to on in standalone mode, otherwise off."
+    },
+    {
+      "key": "follow-import-to",
+      "label": "跟随指定模块",
+      "group": "imports",
+      "kind": "list",
+      "hint": " Follow to that module if used, or if a package, to the whole package. Can be given multiple times. Default empty."
+    },
+    {
+      "key": "nofollow-import-to",
+      "label": "排除指定模块",
+      "group": "imports",
+      "kind": "list",
+      "hint": " Do not follow to that module name even if used, or if a package name, to the whole package in any case, overrides all other options. This can also contain patterns, e.g. \"*.tests\". Can be given multiple times. Default empty."
+    },
+    {
+      "key": "nofollow-imports",
+      "label": "不跟随导入",
+      "group": "imports",
+      "kind": "flag",
+      "hint": "Do not descend into any imported modules at all, overrides all other inclusion options and not usable for standalone mode. Defaults to off."
+    },
+    {
+      "key": "follow-stdlib",
+      "label": "跟随标准库",
+      "group": "imports",
+      "kind": "flag",
+      "hint": "Also descend into imported modules from standard library. This will increase the compilation time by a lot and is also not well tested at this time and sometimes won't work. Defaults to off."
+    },
+    {
+      "key": "onefile-tempdir-spec",
+      "label": "单文件解压目录模板",
+      "group": "onefile",
+      "kind": "text",
+      "hint": " Use this as a folder to unpack to in onefile mode. Defaults to '{TEMP}/onefile_{PID}_{TIME_US}_{RANDOM}', i.e. user temporary directory and being non-static it's removed. Use e.g. a string like '{CACHE_DIR}/{COMPANY}/{PRODUCT}/{VERSION}' which is a good static cache path, this will then not be removed."
+    },
+    {
+      "key": "onefile-cache-mode",
+      "label": "单文件缓存模式",
+      "group": "onefile",
+      "kind": "choice",
+      "hint": " This mode is inferred from your use of the spec. If it contains runtime dependent paths, \"auto\" resolves to \"temporary\" which will make sure to remove the unpacked binaries after execution, and cached will not remove it and see to reuse its contents during next execution for faster startup times. Using it also changes the default tempdir spec to be in the cache directory.",
+      "choices": [
+        "auto",
+        "temporary",
+        "cached"
+      ]
+    },
+    {
+      "key": "onefile-child-grace-time",
+      "label": "子进程退出宽限时间",
+      "group": "onefile",
+      "kind": "text",
+      "hint": " When stopping the child, e.g. due to CTRL-C or shutdown, etc. the Python code gets a \"KeyboardInterrupt\", that it may handle e.g. to flush data. This is the amount of time in ms, before the child is killed in a hard way. The special value 'infinity' disables this timeout. Unit is ms, and default 5000."
+    },
+    {
+      "key": "onefile-no-compression",
+      "label": "禁用单文件压缩",
+      "group": "onefile",
+      "kind": "flag",
+      "hint": " When creating the onefile, disable compression of the payload. This is mostly for debug purposes, or to save time. Default is off."
+    },
+    {
+      "key": "onefile-no-dll",
+      "label": "单文件使用可执行负载",
+      "group": "onefile",
+      "kind": "flag",
+      "hint": "When creating the onefile, some platforms (Windows currently, if not using a cached location) default to using DLL rather than an executable for the Python code. This makes it use an executable in the unpacked files as well. Default is off."
+    },
+    {
+      "key": "include-package-data",
+      "label": "包含包数据",
+      "group": "data",
+      "kind": "list",
+      "hint": " Include data files for the given package name. DLLs and extension modules are not data files and never included like this. Can use patterns the filenames as indicated below. Data files of packages are not included by default, but package configuration can do it. This will only include non-DLL, non-extension modules, i.e. actual data files. After a \":\" optionally a filename pattern can be given as well, selecting only matching files. Examples: \"--includepackage-data=package_name\" (all files) \"--includepackage-data=package_name:*.txt\" (only certain type) \" --include-package-data=package_name:some_filename.dat (concrete file) Default empty."
+    },
+    {
+      "key": "include-data-files",
+      "label": "包含文件映射",
+      "group": "data",
+      "kind": "list",
+      "hint": " Include data files by filenames in the distribution. There are many allowed forms. With '--include-datafiles=/path/to/file/*.txt=folder_name/some.txt' it will copy a single file and complain if it's multiple. With '--include-datafiles=/path/to/files/*.txt=folder_name/' it will put all matching files into that folder. For recursive copy there is a form with 3 values that '--includedata-files=/path/to/scan=folder_name/=**/*.txt' that will preserve directory structure. Default empty."
+    },
+    {
+      "key": "include-data-dir",
+      "label": "包含目录映射",
+      "group": "data",
+      "kind": "list",
+      "hint": " Include data files from complete directory in the distribution. This is recursive. Check '--includedata-files' with patterns if you want non-recursive inclusion. An example would be '--include-datadir=/path/some_dir=data/some_dir' for plain copy, of the whole directory. All non-code files are copied, if you want to use '--noinclude-data-files' option to remove them. Default empty."
+    },
+    {
+      "key": "noinclude-data-files",
+      "label": "排除数据文件",
+      "group": "data",
+      "kind": "list",
+      "hint": " Do not include data files matching the filename pattern given. This is against the target filename, not source paths. So to ignore a file pattern from package data for 'package_name' should be matched as 'package_name/*.txt'. Or for the whole directory simply use 'package_name'. Default empty."
+    },
+    {
+      "key": "include-data-files-external",
+      "label": "单文件外置资源",
+      "group": "data",
+      "kind": "list",
+      "hint": " Include the specified data file patterns outside of the onefile binary, rather than on the inside. First files have to be specified as included with other `--include-*data*` options, and then this refers to target paths inside the distribution that are then put external to it. Default empty."
+    },
+    {
+      "key": "list-package-data",
+      "label": "列出包数据",
+      "group": "data",
+      "kind": "text",
+      "hint": " Output the data files found for a given package name. Default not done."
+    },
+    {
+      "key": "include-raw-dir",
+      "label": "包含原始目录",
+      "group": "data",
+      "kind": "list",
+      "hint": " Include raw directories completely in the distribution. This is recursive. Check '--includedata-dir' to use the sane option. Default empty.",
+      "path": "directory"
+    },
+    {
+      "key": "include-distribution-metadata",
+      "label": "包含发行包元数据",
+      "group": "data",
+      "kind": "list",
+      "hint": " Include metadata information for the given distribution name. Some packages check metadata for presence, version, entry points, etc. and without this option given, it only works when it's recognized at compile time which is not always happening. This of course only makes sense for packages that are included in the compilation. Default empty."
+    },
+    {
+      "key": "list-distribution-metadata",
+      "label": "列出发行包元数据",
+      "group": "data",
+      "kind": "flag",
+      "hint": " Output the list of distributions and their details for all packages. Default not done."
+    },
+    {
+      "key": "noinclude-dlls",
+      "label": "排除 DLL",
+      "group": "data",
+      "kind": "list",
+      "hint": " Do not include DLL files matching the filename pattern given. This is against the target filename, not source paths. So ignore a DLL 'someDLL' contained in the package 'package_name' it should be matched as 'package_name/someDLL.*'. Default empty."
+    },
+    {
+      "key": "include-windows-runtime-dlls",
+      "label": "Windows 运行库",
+      "group": "data",
+      "kind": "text",
+      "hint": " Include the Windows C runtime DLLs in the distribution. For onefile, this also enables static linking of the bootstrap binary. Defaults to 'auto', which includes them if found."
+    },
+    {
+      "key": "list-package-dlls",
+      "label": "列出包 DLL",
+      "group": "data",
+      "kind": "text",
+      "hint": " Output the DLLs found for a given package name. Default not done."
+    },
+    {
+      "key": "list-package-exe",
+      "label": "列出包 EXE",
+      "group": "data",
+      "kind": "text",
+      "hint": " Output the EXEs found for a given package name. Default not done."
+    },
+    {
+      "key": "warn-implicit-exceptions",
+      "label": "警告隐式异常",
+      "group": "reports",
+      "kind": "flag",
+      "hint": " Enable warnings for implicit exceptions detected at compile time."
+    },
+    {
+      "key": "warn-unusual-code",
+      "label": "警告异常代码",
+      "group": "reports",
+      "kind": "flag",
+      "hint": " Enable warnings for unusual code detected at compile time."
+    },
+    {
+      "key": "assume-yes-for-downloads",
+      "label": "允许编译器自动下载",
+      "group": "reports",
+      "kind": "flag",
+      "hint": " Allow Nuitka to download external code if necessary, e.g. dependency walker, ccache, and even gcc on Windows. To disable, redirect input from nul device, e.g. \"</dev/null\" or \"<NUL:\". Default is to prompt."
+    },
+    {
+      "key": "update-check",
+      "label": "版本更新检查",
+      "group": "reports",
+      "kind": "choice",
+      "hint": " Control checking for newer Nuitka releases. Use \"never\" to disable it, \"force\" to bypass the cache once, \"error\" to make outdated versions abort, \"warning\" (default) to warn, or \"info\" to merely inform. This can also be controlled with the environment variable 'NUITKA_UPDATE_CHECK'.",
+      "choices": [
+        "never",
+        "force",
+        "error",
+        "warning",
+        "info"
+      ]
+    },
+    {
+      "key": "nowarn-mnemonic",
+      "label": "忽略警告标识",
+      "group": "reports",
+      "kind": "list",
+      "hint": " Disable warning for a given mnemonic. These are given to make sure you are aware of certain topics, and typically point to the Nuitka website. The mnemonic is the part of the URL at the end, without the HTML suffix. Can be given multiple times and accepts shell pattern. Default empty."
+    },
+    {
+      "key": "run",
+      "label": "编译后运行",
+      "group": "runtime",
+      "kind": "flag",
+      "hint": "Execute immediately the created binary (or import the compiled module). Defaults to off."
+    },
+    {
+      "key": "debugger",
+      "label": "在调试器中运行",
+      "group": "runtime",
+      "kind": "flag",
+      "hint": "Execute inside a debugger, e.g. \"gdb\" or \"lldb\" to automatically get a stack trace. The debugger is automatically chosen unless specified by name with the 'NUITKA_DEBUGGER_CHOICE' environment variable or the ' --debugger-choice' flag. Defaults to off."
+    },
+    {
+      "key": "debugger-choice",
+      "label": "调试器选择",
+      "group": "runtime",
+      "kind": "text",
+      "hint": " Choose the debugger to use."
+    },
+    {
+      "key": "container",
+      "label": "容器名称",
+      "group": "container",
+      "kind": "text",
+      "hint": " Run the compilation inside the named container, building or updating the container if necessary. The name selects the container file, e.g. \"CentOS8\". Container files can be provided by plugins. Only an alternative command is run if '--container-command' is given. Defaults to off."
+    },
+    {
+      "key": "container-command",
+      "label": "容器内命令",
+      "group": "container",
+      "kind": "text",
+      "hint": " Command to execute inside the container selected with '--container' instead of compiling the program. Defaults to compiling the program inside the container."
+    },
+    {
+      "key": "container-requirements",
+      "label": "容器依赖",
+      "group": "container",
+      "kind": "list",
+      "hint": " Install requirements with pip inside the container before compiling. Can be given multiple times, e.g. \"lxml\" or \"-r requirements.txt\". This enables network access for the container run. Defaults to nothing."
+    },
+    {
+      "key": "container-wheels-dir",
+      "label": "容器 Wheel 目录",
+      "group": "container",
+      "kind": "text",
+      "hint": " Directory with wheel files to install with pip inside the container before compiling, e.g. for packages that cannot be built there. The directory is mounted at \"/Nuitka-wheels\". This enables network access for the container run. Defaults to nothing.",
+      "path": "directory"
+    },
+    {
+      "key": "container-python-version",
+      "label": "容器 Python 版本",
+      "group": "container",
+      "kind": "text",
+      "hint": " Python version to build inside the container, e.g. \"3.12.3\". Defaults to the version running Nuitka. Use \"container\" to keep the container's Python."
+    },
+    {
+      "key": "container-no-build",
+      "label": "不更新容器",
+      "group": "container",
+      "kind": "flag",
+      "hint": " Do not update the container before using it, use it as it is. Defaults to off."
+    },
+    {
+      "key": "container-podman-path",
+      "label": "Podman 路径",
+      "group": "container",
+      "kind": "text",
+      "hint": " Podman binary in case you do not have it in \"PATH\". Defaults to automatic detection.",
+      "path": "file"
+    },
+    {
+      "key": "container-podman-verbose",
+      "label": "Podman 详细输出",
+      "group": "container",
+      "kind": "flag",
+      "hint": " Do not use podman quietly, giving more messages during the container build. Defaults to off."
+    },
+    {
+      "key": "container-shared-path",
+      "label": "容器共享路径",
+      "group": "container",
+      "kind": "list",
+      "hint": " Path to share with the container, use \"--containershared-path=src=dst\" format for directory names. Can be given multiple times. Defaults to nothing."
+    },
+    {
+      "key": "container-network",
+      "label": "允许容器联网",
+      "group": "container",
+      "kind": "flag",
+      "hint": " Allow the container run to use the network. Defaults to off."
+    },
+    {
+      "key": "container-isolated",
+      "label": "隔离容器",
+      "group": "container",
+      "kind": "flag",
+      "hint": " Do not provide host access of any kind to the container run. Defaults to on for containers whose name contains \"isolated\" and off otherwise."
+    },
+    {
+      "key": "container-no-isolated",
+      "label": "允许容器访问宿主",
+      "group": "container",
+      "kind": "flag",
+      "hint": " Provide host access even if the container name suggests otherwise. Defaults to off."
+    },
+    {
+      "key": "container-privileged",
+      "label": "特权容器",
+      "group": "container",
+      "kind": "flag",
+      "hint": " Allow the container run to create device nodes, e.g. for pbuilder, making the container insecure. Defaults to off."
+    },
+    {
+      "key": "user-package-configuration-file",
+      "label": "自定义包配置 YAML",
+      "group": "compiler",
+      "kind": "list",
+      "hint": " User provided Yaml file with package configuration. You can include DLLs, remove bloat, add hidden dependencies. Check the Nuitka Package Configuration Manual for a complete description of the format to use. Can be given multiple times. Defaults to empty.",
+      "path": "file"
+    },
+    {
+      "key": "full-compat",
+      "label": "完全兼容 CPython",
+      "group": "compiler",
+      "kind": "flag",
+      "hint": "Enforce absolute compatibility with CPython. Do not even allow minor deviations from CPython behavior, e.g. not having better tracebacks or exception messages which are not really incompatible, but only different or worse. This is intended for tests only and should *not* be used."
+    },
+    {
+      "key": "file-reference-choice",
+      "label": "__file__ 策略",
+      "group": "compiler",
+      "kind": "choice",
+      "hint": " Select what value \"__file__\" is going to be. With \"runtime\" (default for standalone binary mode and module mode), the created binaries and modules, use the location of themselves to deduct the value of \"__file__\". Included packages pretend to be in directories below that location. This allows you to include data files in deployments. If you merely seek acceleration, it's better for you to use the \"original\" value, where the source files location will be used. With \"frozen\" a notation \"<frozen module_name>\" is used. For compatibility reasons, the \"__file__\" value will always have \".py\" suffix independent of what it really is.",
+      "choices": [
+        "runtime",
+        "original",
+        "frozen"
+      ]
+    },
+    {
+      "key": "module-name-choice",
+      "label": "模块名称策略",
+      "group": "compiler",
+      "kind": "choice",
+      "hint": " Select what value \"__name__\" and \"__package__\" are going to be. With \"runtime\" (default for module mode), the created module uses the parent package to deduce the value of \"__package__\", to be fully compatible. The value \"original\" (default for other modes) allows for more static optimization to happen, but is incompatible for modules that normally can be loaded into any package.",
+      "choices": [
+        "runtime",
+        "original"
+      ]
+    },
+    {
+      "key": "module-force-namespace",
+      "label": "强制模块命名空间",
+      "group": "compiler",
+      "kind": "text",
+      "hint": " Require this compiled module to be loaded below the given namespace. An empty namespace means the module can only be loaded at top level, a non-empty value means it can only be loaded as a submodule of that package. This makes \"__name__\" and \"__package__\" compile time constants. Only valid in module mode."
+    },
+    {
+      "key": "output-filename",
+      "label": "输出文件名",
+      "group": "output",
+      "kind": "text",
+      "hint": " Specify how the executable should be named. For extension modules there is no choice and using it will be an error. For onefile mode this may include path information that needs to exist though. For standalone mode it can only be a name, and controls how the binary is named inside the dist folder. Defaults to '<program_name>.exe' on this platform.",
+      "path": "file",
+      "output": true
+    },
+    {
+      "key": "output-folder-name",
+      "label": "分发目录名",
+      "group": "output",
+      "kind": "text",
+      "hint": " Specify the name of the distribution folder (for standalone mode) or app bundle folder name (for macOS app mode). Defaults to the base filename of the main module, will add a '.dist' or '.app' suffix."
+    },
+    {
+      "key": "output-dir",
+      "label": "输出目录",
+      "group": "output",
+      "kind": "text",
+      "hint": " Specify where intermediate and final output files should be put. The DIRECTORY will be populated with build folder, dist folder, binaries, etc. Defaults to current directory.",
+      "path": "directory",
+      "output": true
+    },
+    {
+      "key": "remove-output",
+      "label": "完成后移除构建目录",
+      "group": "output",
+      "kind": "flag",
+      "hint": "Removes the build directory after producing the module or exe file. Defaults to off."
+    },
+    {
+      "key": "no-pyi-file",
+      "label": "不生成 pyi",
+      "group": "output",
+      "kind": "flag",
+      "hint": "Do not create a '.pyi' file for extension modules created by Nuitka. This is used to detect implicit imports. Defaults to off."
+    },
+    {
+      "key": "no-pyi-stubs",
+      "label": "不运行 stubgen",
+      "group": "output",
+      "kind": "flag",
+      "hint": "Do not use stubgen when creating a '.pyi' file for extension modules created by Nuitka. They expose your API, but stubgen may cause issues. Defaults to off."
+    },
+    {
+      "key": "deployment",
+      "label": "部署模式",
+      "group": "runtime",
+      "kind": "flag",
+      "hint": "Disable code aimed at making finding compatibility issues easier. This will e.g. prevent execution with \"-c\" argument, which is often used by code that attempts run a module, and causes a program to start itself over and over potentially. Disable once you deploy to end users, for finding typical issues, this is very helpful during development. Default off."
+    },
+    {
+      "key": "no-deployment-flag",
+      "label": "禁用部署检查项",
+      "group": "runtime",
+      "kind": "list",
+      "hint": " Keep deployment mode, but disable selectively parts of it. Errors from deployment mode will output these identifiers. Default empty."
+    },
+    {
+      "key": "force-runtime-environment-variable",
+      "label": "强制运行环境变量",
+      "group": "runtime",
+      "kind": "list",
+      "hint": " Force an environment variables to a given value. Default empty."
+    },
+    {
+      "key": "debug",
+      "label": "编译器自检",
+      "group": "debug",
+      "kind": "flag",
+      "hint": "Executing all self checks possible to find errors in Nuitka, do not use for production. Defaults to off."
+    },
+    {
+      "key": "debug-self-forking",
+      "label": "调试自启动",
+      "group": "debug",
+      "kind": "flag",
+      "hint": " For fork bombs, debug what Nuitka does when it encounters a relaunch of itself. Defaults to off."
+    },
+    {
+      "key": "debug-address-sanitizer",
+      "label": "地址消毒器",
+      "group": "debug",
+      "kind": "flag",
+      "hint": " Compile and link with AddressSanitizer instrumentation, if the C compiler supports it. Known to work with GCC and Clang. This implies keeping debug information. Leak detection is disabled by default for the compiled program, since Python and third party libraries intend to leak a lot, but it can be enabled with \"ASAN_OPTIONS=detect_leaks=1\" if wanted. Defaults to off."
+    },
+    {
+      "key": "debug-thread-sanitizer",
+      "label": "线程消毒器",
+      "group": "debug",
+      "kind": "flag",
+      "hint": " Compile and link with ThreadSanitizer instrumentation, if the C compiler supports it. Known to work with GCC and Clang on Linux and macOS, but not available on Windows. This implies keeping debug information. For compiled extension modules the host program must preload the ThreadSanitizer runtime, e.g. using the \"LD_PRELOAD\" environment variable on Linux, or \"DYLD_INSERT_LIBRARIES\" on macOS. Defaults to off."
+    },
+    {
+      "key": "no-debug-immortal-assumptions",
+      "label": "禁用不朽对象检查",
+      "group": "debug",
+      "kind": "flag",
+      "hint": " Disable check normally done with \"--debug\". With Python3.12+ do not check known immortal object assumptions. Some C libraries corrupt them. Defaults to check being made if \"--debug\" is on."
+    },
+    {
+      "key": "no-debug-c-warnings",
+      "label": "禁用 C 警告检查",
+      "group": "debug",
+      "kind": "flag",
+      "hint": " Disable check normally done with \"--debug\". The C compilation may produce warnings, which it often does for some packages without these being issues, esp. for unused values."
+    },
+    {
+      "key": "unstripped",
+      "label": "保留调试符号",
+      "group": "debug",
+      "kind": "flag",
+      "hint": "Keep debug info in the resulting object file for better debugger interaction. Defaults to off."
+    },
+    {
+      "key": "debug-profile-runtime",
+      "label": "运行性能分析",
+      "group": "debug",
+      "kind": "flag",
+      "hint": " Enable vmprof based profiling of time spent. Not working currently. Defaults to off."
+    },
+    {
+      "key": "trace-execution",
+      "label": "跟踪执行行",
+      "group": "debug",
+      "kind": "flag",
+      "hint": "Traced execution output, output the line of code before executing it. Defaults to off."
+    },
+    {
+      "key": "xml",
+      "label": "内部结构 XML",
+      "group": "debug",
+      "kind": "text",
+      "hint": "Write the internal program structure, result of optimization in XML form to given filename.",
+      "path": "file",
+      "output": true
+    },
+    {
+      "key": "experimental",
+      "label": "实验功能",
+      "group": "debug",
+      "kind": "list",
+      "hint": " Use features declared as 'experimental'. May have no effect if no experimental features are present in the code. Uses secret tags (check source) per experimented feature."
+    },
+    {
+      "key": "low-memory",
+      "label": "低内存模式",
+      "group": "debug",
+      "kind": "flag",
+      "hint": "Attempt to use less memory, by forking less C compilation jobs and using options that use less memory. For use on embedded machines. Use this in case of out of memory problems. Defaults to off."
+    },
+    {
+      "key": "create-environment-from-report",
+      "label": "从报告创建环境",
+      "group": "debug",
+      "kind": "text",
+      "hint": " Create a new virtualenv in that non-existing path from the report file given with e.g. '--report=compilationreport.xml'. Default not done.",
+      "path": "directory"
+    },
+    {
+      "key": "generate-c-only",
+      "label": "只生成 C 源码",
+      "group": "debug",
+      "kind": "flag",
+      "hint": "Generate only C source code, and do not compile it to binary or module. This is for debugging and code coverage analysis that doesn't waste CPU. Defaults to off. Do not think you can use this directly."
+    },
+    {
+      "key": "devel-missing-code-helpers",
+      "label": "开发：缺少代码辅助",
+      "group": "debug",
+      "kind": "flag",
+      "hint": " Report warnings for code helpers for types that were attempted, but don't exist. This helps to identify opportunities for improving optimization of generated code from type knowledge not used. Default False."
+    },
+    {
+      "key": "devel-missing-trust",
+      "label": "开发：缺少信任导入",
+      "group": "debug",
+      "kind": "flag",
+      "hint": " Report warnings for imports that could be trusted, but currently are not. This is to identify opportunities for improving handling of hard modules, where this sometimes could allow more static optimization. Default False."
+    },
+    {
+      "key": "devel-recompile-c-only",
+      "label": "开发：只重新编译 C",
+      "group": "debug",
+      "kind": "flag",
+      "hint": " This is not incremental compilation, but for Nuitka development only. Takes existing files and simply compiles them as C again after doing the Python steps. Allows compiling edited C files for manual debugging changes to the generated source. Allows us to add printing, check and print values, but it is now what users would want. Depends on compiling Python source to determine which files it should look at."
+    },
+    {
+      "key": "devel-internal-graph",
+      "label": "开发：优化过程图",
+      "group": "debug",
+      "kind": "flag",
+      "hint": " Create graph of optimization process internals, do not use for whole programs, but only for small test cases. Defaults to off."
+    },
+    {
+      "key": "devel-profile-compilation",
+      "label": "开发：编译性能分析",
+      "group": "debug",
+      "kind": "flag",
+      "hint": " Enable cProfile based profiling of time spent during compilation. Defaults to off."
+    },
+    {
+      "key": "devel-performance-counts",
+      "label": "开发：性能计数",
+      "group": "debug",
+      "kind": "flag",
+      "hint": " Enable this to produce a fatal error if performance counters cannot be used, but are attempted to be used."
+    },
+    {
+      "key": "devel-generate-readable-code",
+      "label": "开发：可读 C 代码",
+      "group": "debug",
+      "kind": "flag",
+      "hint": " Produce C code that is readable (clang-format). Defaults to off."
+    },
+    {
+      "key": "devel-data-composer-verbose",
+      "label": "开发：数据组合详细输出",
+      "group": "debug",
+      "kind": "flag",
+      "hint": " Enable verbose mode for the data composer. Defaults to off."
+    },
+    {
+      "key": "devel-no-bytecode-to-compiled-fallback",
+      "label": "开发：禁用字节码回退",
+      "group": "debug",
+      "kind": "flag",
+      "hint": " Forbid fallback from bytecode backed annotate functions to compiled code when source regeneration fails. Instead abort compilation with an error. Defaults to off."
+    },
+    {
+      "key": "devel-pgo-warn-unknown",
+      "label": "开发：未知 PGO 数据警告",
+      "group": "debug",
+      "kind": "flag",
+      "hint": " Report PGO values that are not usable when reading a PGO file, and values that cannot be captured at runtime. Defaults to off."
+    },
+    {
+      "key": "devel-remote-debug",
+      "label": "开发：远程调试接口",
+      "group": "debug",
+      "kind": "flag",
+      "hint": " Keep the Python 3.14 remote debugging interface enabled. Defaults to off."
+    },
+    {
+      "key": "devel-show-slow-paths",
+      "label": "开发：显示慢路径",
+      "group": "debug",
+      "kind": "flag",
+      "hint": " Report runtime slow paths taken during execution. Defaults to off."
+    },
+    {
+      "key": "clang",
+      "label": "使用 Clang",
+      "group": "compiler",
+      "kind": "flag",
+      "hint": "Enforce the use of clang. On Windows this requires a working Visual Studio version to piggy back on. Defaults to off."
+    },
+    {
+      "key": "mingw64",
+      "label": "使用 MinGW64",
+      "group": "compiler",
+      "kind": "flag",
+      "hint": "Enforce the use of MinGW64 on Windows. Defaults to off unless MSYS2 with MinGW Python is used."
+    },
+    {
+      "key": "zig",
+      "label": "使用 Zig",
+      "group": "compiler",
+      "kind": "flag",
+      "hint": "Enforce usage of Zig on for C compilation. Defaults to off."
+    },
+    {
+      "key": "msvc",
+      "label": "MSVC 版本",
+      "group": "compiler",
+      "kind": "text",
+      "hint": "Enforce the use of specific MSVC version on Windows. Allowed values are e.g. \"14.3\" (MSVC 2022) and other MSVC version numbers, specify \"list\" for a list of installed compilers, or use \"latest\".  Defaults to latest MSVC being used if installed, otherwise MinGW64 is used."
+    },
+    {
+      "key": "jobs",
+      "label": "并行编译任务数",
+      "group": "compiler",
+      "kind": "text",
+      "hint": "Specify the allowed number of parallel C compiler jobs. Negative values are system CPU minus the given value. Defaults to the full system CPU count unless low memory mode is activated, then it defaults to 1."
+    },
+    {
+      "key": "reproducible",
+      "label": "可复现构建",
+      "group": "compiler",
+      "kind": "choice",
+      "hint": " Enable reproducible builds. Allowed values are \"yes\", \"no\", and \"auto\" (where it's \"no\" on Windows and \"yes\" otherwise). Defaults to \"auto\".",
+      "choices": [
+        "auto",
+        "yes",
+        "no"
+      ]
+    },
+    {
+      "key": "lto",
+      "label": "链接时优化",
+      "group": "compiler",
+      "kind": "choice",
+      "hint": "Use link time optimizations (MSVC, gcc, clang). Allowed values are \"yes\", \"no\", and \"auto\" (when it's known to work). Defaults to \"auto\".",
+      "choices": [
+        "auto",
+        "yes",
+        "no"
+      ]
+    },
+    {
+      "key": "static-libpython",
+      "label": "静态链接 Python",
+      "group": "compiler",
+      "kind": "choice",
+      "hint": " Use static link library of Python. Allowed values are \"yes\", \"no\", and \"auto\" (when it's known to work). Defaults to \"auto\".",
+      "choices": [
+        "auto",
+        "yes",
+        "no"
+      ]
+    },
+    {
+      "key": "cf-protection",
+      "label": "控制流保护",
+      "group": "compiler",
+      "kind": "text",
+      "hint": " This option is gcc specific. For the gcc compiler, select the \"cf-protection\" mode. Default \"auto\" is to use the gcc default value, but you can override it, e.g. to disable it with \"none\" value. Refer to gcc documentation for \"-fcf-protection\" for the details."
+    },
+    {
+      "key": "target-arch",
+      "label": "CPU 指令集",
+      "group": "compiler",
+      "kind": "text",
+      "hint": " What minimum CPU instruction set to compile for. This is NOT about cross-compilation (which requires Python of that architecture). It controls the baseline ISA level for the backend C compiler via '-march'. When not given, gcc and clang use their default (already portable), and zig defaults to the baseline ISA for the target architecture (e.g. \"x86_64\" on x86_64, \"armv8-a\" on arm64) to produce portable binaries. Set to an explicit value like \"x86-64-v3\" to require a higher ISA level. Check compiler docs for allowed values. If you choose wrong, build errors will occur."
+    },
+    {
+      "key": "disable-cache",
+      "label": "禁用缓存",
+      "group": "compiler",
+      "kind": "list",
+      "hint": " Disable selected caches, specify \"all\" for all cached. Currently allowed values are: \"all\",\"ccache\",\"bytecode\",\"dll-dependencies\". can be given multiple times or with comma separated values. Default none."
+    },
+    {
+      "key": "clean-cache",
+      "label": "清理缓存",
+      "group": "compiler",
+      "kind": "list",
+      "hint": " Clean the given caches before executing, specify \"all\" for all cached. Currently allowed values are: \"all\",\"ccache\",\"bytecode\",\"dll-dependencies\". can be given multiple times or with comma separated values. Default none."
+    },
+    {
+      "key": "force-dll-dependency-cache-update",
+      "label": "强制刷新 DLL 缓存",
+      "group": "compiler",
+      "kind": "flag",
+      "hint": " For an update of the dependency walker cache. Will result in much longer times to create the distribution folder, but might be used in case the cache is suspect to cause errors or known to need an update."
+    },
+    {
+      "key": "pgo-c",
+      "label": "C 级 PGO",
+      "group": "compiler",
+      "kind": "flag",
+      "hint": "Enables C level profile guided optimization (PGO), by executing a dedicated build first for a profiling run, and then using the result to feedback into the C compilation. Note: This is experimental. Defaults to off."
+    },
+    {
+      "key": "pgo-json",
+      "label": "PGO 数据 JSON",
+      "group": "compiler",
+      "kind": "text",
+      "hint": " Write the PGO input file contents to the given JSON file while reading it, for debugging and testing of the PGO data. Defaults to off.",
+      "path": "file",
+      "output": true
+    },
+    {
+      "key": "pgo-python-error-exit",
+      "label": "允许 PGO 运行失败",
+      "group": "compiler",
+      "kind": "choice",
+      "hint": " Control how non-zero exit codes of the PGO profiling run are handled. The default 'no' tolerates no error exits and aborts compilation on a non-zero exit code, but that can be disabled with 'yes'.",
+      "choices": [
+        "yes",
+        "no"
+      ]
+    },
+    {
+      "key": "pgo-args",
+      "label": "PGO 运行参数",
+      "group": "compiler",
+      "kind": "text",
+      "hint": "Arguments to be passed in case of profile guided optimization. These are passed to the special built executable during the PGO profiling run. Default empty."
+    },
+    {
+      "key": "pgo-executable",
+      "label": "PGO 启动程序",
+      "group": "compiler",
+      "kind": "text",
+      "hint": " Command to execute when collecting profile information. Use this only, if you need to launch it through a script that prepares it to run. Default use created program.",
+      "path": "file"
+    },
+    {
+      "key": "report",
+      "label": "编译报告 XML",
+      "group": "reports",
+      "kind": "text",
+      "hint": " Report module, data files, compilation, plugin, etc. details in an XML output file. This is also super useful for issue reporting. These reports can e.g. be used to re-create the environment easily using it with '--create-environment-from-report', but contain a lot of information. Default is off.",
+      "path": "file",
+      "output": true
+    },
+    {
+      "key": "report-diffable",
+      "label": "可比较的报告",
+      "group": "reports",
+      "kind": "flag",
+      "hint": "Report data in diffable form, i.e. no timing or memory usage values that vary from run to run. Default is off."
+    },
+    {
+      "key": "report-user-provided",
+      "label": "报告自定义字段",
+      "group": "reports",
+      "kind": "list",
+      "hint": " Report data from you. This can be given multiple times and be anything in 'key=value' form, where key should be an identifier, e.g. use '--report-userprovided=pipenv-lock-hash=64a5e4' to track some input values. Default is empty."
+    },
+    {
+      "key": "report-template",
+      "label": "报告模板映射",
+      "group": "reports",
+      "kind": "list",
+      "hint": " Report via template. Provide template and output filename 'template.rst.j2:output.rst'. For built-in templates, check the User Manual for what these are. Can be given multiple times. Default is empty."
+    },
+    {
+      "key": "quiet",
+      "label": "精简输出",
+      "group": "reports",
+      "kind": "flag",
+      "hint": "Disable all information outputs, but show warnings. Defaults to off."
+    },
+    {
+      "key": "show-scons",
+      "label": "显示 SCons 命令",
+      "group": "reports",
+      "kind": "flag",
+      "hint": "Run the C building backend Scons with verbose information, showing the executed commands, detected compilers. Defaults to off."
+    },
+    {
+      "key": "progress-bar",
+      "label": "进度条样式",
+      "group": "reports",
+      "kind": "choice",
+      "hint": " Select the progress bar mode. The 'auto' selects 'tqdm' if available, otherwise 'rich'. The values 'barflow', 'tqdm' and 'rich' force a specific library. Use 'none' to disable progress bars. Defaults to 'auto'.",
+      "choices": [
+        "auto",
+        "barflow",
+        "tqdm",
+        "rich",
+        "none"
+      ]
+    },
+    {
+      "key": "show-progress",
+      "label": "旧版进度输出",
+      "group": "reports",
+      "kind": "flag",
+      "hint": "Obsolete: Provide progress information and statistics. Disables normal progress bar. Defaults to off."
+    },
+    {
+      "key": "show-memory",
+      "label": "内存统计",
+      "group": "reports",
+      "kind": "flag",
+      "hint": "Provide memory information and statistics. Defaults to off."
+    },
+    {
+      "key": "show-modules",
+      "label": "模块统计",
+      "group": "reports",
+      "kind": "flag",
+      "hint": "Provide information for included modules and DLLs Obsolete: You should use '--report' file instead. Defaults to off."
+    },
+    {
+      "key": "show-plugin-usage",
+      "label": "显示插件使用",
+      "group": "reports",
+      "kind": "flag",
+      "hint": " Provide information on plugin usage. Defaults to off."
+    },
+    {
+      "key": "show-modules-output",
+      "label": "模块统计文件",
+      "group": "reports",
+      "kind": "text",
+      "hint": " Where to output '--show-modules', should be a filename. Default is standard output.",
+      "path": "file",
+      "output": true
+    },
+    {
+      "key": "verbose",
+      "label": "详细输出",
+      "group": "reports",
+      "kind": "flag",
+      "hint": "Output details of actions taken, esp. in optimizations. Can become a lot. Defaults to off."
+    },
+    {
+      "key": "verbose-output",
+      "label": "详细日志文件",
+      "group": "reports",
+      "kind": "text",
+      "hint": " Where to output from '--verbose', should be a filename. Default is standard output.",
+      "path": "file",
+      "output": true
+    },
+    {
+      "key": "force-stdout-spec",
+      "label": "标准输出目标模板",
+      "group": "runtime",
+      "kind": "text",
+      "hint": " Force standard output of the program to go to this location. Useful for programs with disabled console and programs using the Windows Services Plugin of Nuitka commercial. Defaults to not active, use e.g. '{PROGRAM_BASE}.out.txt', i.e. file near your program, check User Manual for full list of available values."
+    },
+    {
+      "key": "force-stderr-spec",
+      "label": "标准错误目标模板",
+      "group": "runtime",
+      "kind": "text",
+      "hint": " Force standard error of the program to go to this location. Useful for programs with disabled console and programs using the Windows Services Plugin of Nuitka commercial. Defaults to not active, use e.g. '{PROGRAM_BASE}.err.txt', i.e. file near your program, check User Manual for full list of available values."
+    },
+    {
+      "key": "windows-console-mode",
+      "label": "Windows 控制台",
+      "group": "windows",
+      "kind": "choice",
+      "hint": " Select console mode to use. Default mode is 'force' and creates a console window unless the program was started from one. With 'disable' it doesn't create or use a console at all. With 'attach' an existing console will be used for outputs. With 'hide' a newly spawned console will be hidden and an already existing console will behave like 'force'. Default is 'force'.",
+      "choices": [
+        "force",
+        "disable",
+        "attach",
+        "hide"
+      ]
+    },
+    {
+      "key": "windows-icon-from-ico",
+      "label": "Windows 图标文件",
+      "group": "windows",
+      "kind": "list",
+      "hint": " Add executable icon. Can be given multiple times for different resolutions or files with multiple icons inside. In the later case, you may also suffix with #<n> where n is an integer index starting from 1, specifying a specific icon to be included, and all others to be ignored."
+    },
+    {
+      "key": "windows-icon-from-exe",
+      "label": "从 EXE 复制图标",
+      "group": "windows",
+      "kind": "text",
+      "hint": " Copy executable icons from this existing executable (Windows only).",
+      "path": "file"
+    },
+    {
+      "key": "onefile-windows-splash-screen-image",
+      "label": "Windows 单文件启动画面",
+      "group": "windows",
+      "kind": "text",
+      "hint": " When compiling for Windows and onefile, show this while loading the application. Defaults to off. Setting the environment variable 'NUITKA_SPLASH_SCREEN' to \"0\" or \"off\" hides the splash screen at runtime, e.g. for automated tests.",
+      "path": "file"
+    },
+    {
+      "key": "windows-uac-admin",
+      "label": "请求管理员权限",
+      "group": "windows",
+      "kind": "flag",
+      "hint": " Request Windows User Control, to grant admin rights on execution. (Windows only). Defaults to off."
+    },
+    {
+      "key": "windows-uac-uiaccess",
+      "label": "UIAccess",
+      "group": "windows",
+      "kind": "flag",
+      "hint": " Request Windows User Control, to enforce running from a few folders only, remote desktop access. (Windows only). Defaults to off."
+    },
+    {
+      "key": "macos-create-app-bundle",
+      "label": "创建 macOS 应用包",
+      "group": "macos",
+      "kind": "flag",
+      "hint": " When compiling for macOS, create a bundle rather than a plain binary application. This is the only way to unlock the disabling of console, get high DPI graphics, etc. and implies standalone mode. Defaults to off."
+    },
+    {
+      "key": "macos-app-console-mode",
+      "label": "macOS 控制台",
+      "group": "macos",
+      "kind": "choice",
+      "hint": " Select console mode to use. Default mode is 'disable' and creates no console window. With 'force' it will create a console window when launched from Finder. Default is 'disable'.",
+      "choices": [
+        "disable",
+        "force"
+      ]
+    },
+    {
+      "key": "macos-target-arch",
+      "label": "macOS 目标架构",
+      "group": "macos",
+      "kind": "list",
+      "hint": " What architecture is this supposed to run on. Default and limit is what the running Python allows for. Default is \"native\" which is the architecture the Python is run with."
+    },
+    {
+      "key": "macos-app-icon",
+      "label": "macOS 应用图标",
+      "group": "macos",
+      "kind": "text",
+      "hint": " Add icon for the application bundle to use. Can be given only one time. Defaults to Python icon if available.",
+      "path": "file"
+    },
+    {
+      "key": "macos-signed-app-name",
+      "label": "macOS 签名标识",
+      "group": "macos",
+      "kind": "text",
+      "hint": " Name of the application to use for macOS signing. Follow \"com.YourCompany.AppName\" naming results for best results, as these have to be globally unique, and will potentially grant protected API accesses."
+    },
+    {
+      "key": "macos-app-name",
+      "label": "macOS 应用名称",
+      "group": "macos",
+      "kind": "text",
+      "hint": " Name of the product to use in macOS bundle information. Defaults to base filename of the binary."
+    },
+    {
+      "key": "macos-app-mode",
+      "label": "macOS 应用类型",
+      "group": "macos",
+      "kind": "choice",
+      "hint": " Mode of application for the application bundle. When launching a Window, and appearing in the dock is desired, default value \"gui\" is a good fit. Without a Window ever, the application is a \"background\" application. For UI elements that get to display later, \"ui-element\" is in-between. The application will not appear in the dock, but get full access to desktop when it does open a Window later.",
+      "choices": [
+        "gui",
+        "background",
+        "ui-element"
+      ]
+    },
+    {
+      "key": "macos-prohibit-multiple-instances",
+      "label": "macOS 禁止多实例",
+      "group": "macos",
+      "kind": "flag",
+      "hint": " For application bundles, set the flag \"LSMultipleInstancesProhibited\" to prevent launching multiple instances of the application. Default is off."
+    },
+    {
+      "key": "macos-sign-identity",
+      "label": "macOS 签名身份",
+      "group": "macos",
+      "kind": "text",
+      "hint": " When signing on macOS, by default an ad-hoc identify will be used, but with this option your get to specify another identity to use. The signing of code is now mandatory on macOS and cannot be disabled. Use \"auto\" to detect your only identity installed. Default \"adhoc\" if not given."
+    },
+    {
+      "key": "macos-sign-notarization",
+      "label": "macOS 公证签名",
+      "group": "macos",
+      "kind": "flag",
+      "hint": " When signing for notarization, using a proper TeamID identity from Apple, use the required runtime signing option, such that it can be accepted."
+    },
+    {
+      "key": "macos-app-version",
+      "label": "macOS 应用版本",
+      "group": "macos",
+      "kind": "text",
+      "hint": " Product version to use in macOS bundle information. Defaults to \"1.0\" if not given."
+    },
+    {
+      "key": "macos-app-macos-min-version",
+      "label": "macOS 最低系统版本",
+      "group": "macos",
+      "kind": "text",
+      "hint": " Minimum macOS version required by the application. Defaults to the version detected from the Python binary used."
+    },
+    {
+      "key": "macos-app-category-type",
+      "label": "macOS 应用分类",
+      "group": "macos",
+      "kind": "text",
+      "hint": " App Store category type for the application, e.g. public.app-category.utilities."
+    },
+    {
+      "key": "macos-app-protected-resource",
+      "label": "macOS 受保护资源说明",
+      "group": "macos",
+      "kind": "list",
+      "hint": " Request an entitlement for access to a macOS protected resources, e.g. \"NSMicrophoneUsageDescription:Microphone access for recording audio.\" requests access to the microphone and provides an informative text for the user, why that is needed. Before the colon, is an OS identifier for an access right, then the informative text. Legal values can be found on https://developer.apple.com/doc umentation/bundleresources/information_property_list/p rotected_resources and the option can be specified multiple times. Default empty."
+    },
+    {
+      "key": "macos-sign-keyring-filename",
+      "label": "macOS 签名证书",
+      "group": "macos",
+      "kind": "text",
+      "hint": " Path to the certificate file to be used for macOS code signing. This is used in conjunction with '--macossign-identity'. Default empty.",
+      "path": "file"
+    },
+    {
+      "key": "macos-sign-keyring-password",
+      "label": "macOS 证书密码",
+      "group": "macos",
+      "kind": "text",
+      "hint": " Password for the certificate file provided via '-- macos-sign-keyring-filename'. Default empty."
+    },
+    {
+      "key": "linux-app-icon",
+      "label": "Linux 应用图标",
+      "group": "linux",
+      "kind": "text",
+      "hint": " Add executable icon for the Linux desktop file to use. Can be given only one time. Defaults to Python icon if available. Note that the desktop file references the icon by name only, it will not display unless the icon file is also installed into the system icon paths, e.g. '/usr/share/icons/hicolor/' or '~/.local/share/icons/'.",
+      "path": "file"
+    },
+    {
+      "key": "linux-app-console-mode",
+      "label": "Linux 控制台",
+      "group": "linux",
+      "kind": "choice",
+      "hint": " Select console mode to use with the Linux desktop file. Default mode is 'disable' and the 'Terminal' entry makes it launch without a terminal. With 'force' a terminal is opened when launched from the desktop environment. Default is 'disable'.",
+      "choices": [
+        "disable",
+        "force"
+      ]
+    },
+    {
+      "key": "linux-app-license",
+      "label": "Linux 应用许可",
+      "group": "linux",
+      "kind": "text",
+      "hint": " SPDX license expression of the application used in the AppStream metainfo file created on Linux, e.g. 'Apache-2.0'. Defaults to 'Proprietary'."
+    },
+    {
+      "key": "company-name",
+      "label": "公司名称",
+      "group": "version",
+      "kind": "text",
+      "hint": " Name of the company to use in version information. Defaults to unused."
+    },
+    {
+      "key": "product-name",
+      "label": "产品名称",
+      "group": "version",
+      "kind": "text",
+      "hint": " Name of the product to use in version information. Defaults to base filename of the binary."
+    },
+    {
+      "key": "file-version",
+      "label": "文件版本",
+      "group": "version",
+      "kind": "text",
+      "hint": " File version to use in version information. Must be a sequence of up to 4 numbers, e.g. 1.0 or 1.0.0.0, no more digits are allowed, no strings are allowed. Defaults to unused."
+    },
+    {
+      "key": "product-version",
+      "label": "产品版本",
+      "group": "version",
+      "kind": "text",
+      "hint": " Product version to use in version information. Same rules as for file version. Defaults to unused."
+    },
+    {
+      "key": "file-description",
+      "label": "文件说明",
+      "group": "version",
+      "kind": "text",
+      "hint": " Description of the file used in version information. On Windows, it is mandatory and defaults to the binary filename. On Linux app mode, it is used as the summary of the AppStream metadata. Defaults to unused."
+    },
+    {
+      "key": "copyright",
+      "label": "版权",
+      "group": "version",
+      "kind": "text",
+      "hint": " Copyright used in version information. Windows/macOS only at this time. Defaults to not present."
+    },
+    {
+      "key": "trademarks",
+      "label": "商标",
+      "group": "version",
+      "kind": "text",
+      "hint": " Trademark used in version information. Windows/macOS only at this time. Defaults to not present."
+    },
+    {
+      "key": "macos-create-installer",
+      "label": "创建 DMG 安装包",
+      "group": "installer",
+      "kind": "flag",
+      "hint": " When compiling for macOS, create a DMG file for the application bundle. Defaults to off."
+    },
+    {
+      "key": "macos-installer-output",
+      "label": "DMG 输出文件",
+      "group": "installer",
+      "kind": "text",
+      "hint": " Filename of the DMG file to create. Defaults to the app bundle name with a \".dmg\" suffix next to the application bundle.",
+      "path": "file",
+      "output": true
+    },
+    {
+      "key": "windows-create-installer",
+      "label": "创建 NSIS 安装包",
+      "group": "installer",
+      "kind": "flag",
+      "hint": " Create a Windows installer (NSIS) for the compiled standalone or onefile result. If not given, no installer is created."
+    },
+    {
+      "key": "windows-nsis-path",
+      "label": "NSIS 路径",
+      "group": "installer",
+      "kind": "text",
+      "hint": " The installer backend tool to use, or the directory it lives in. By default it is searched in 'PATH', and then a cached download of the official upstream release is used.",
+      "path": "file"
+    },
+    {
+      "key": "windows-installer-output",
+      "label": "Windows 安装包输出",
+      "group": "installer",
+      "kind": "text",
+      "hint": " Filename of the installer executable to create. Defaults to the program or dist folder name with a \"-setup.exe\" suffix in the output directory.",
+      "path": "file",
+      "output": true
+    },
+    {
+      "key": "windows-installer-install-dir",
+      "label": "默认安装目录",
+      "group": "installer",
+      "kind": "text",
+      "hint": " Default installation directory presented to the end user, backend specific values like \"$PROGRAMFILES64\\ProductName\" are allowed. Defaults to a standard location derived from the product name and install mode."
+    },
+    {
+      "key": "windows-installer-shortcuts",
+      "label": "安装快捷方式",
+      "group": "installer",
+      "kind": "text",
+      "hint": " Comma separated list of shortcuts the installer offers, allowed values are \"desktop\" and \"start-menu\". Default is no shortcuts."
+    },
+    {
+      "key": "windows-installer-license-file",
+      "label": "安装许可文件",
+      "group": "installer",
+      "kind": "text",
+      "hint": " License text file the installer shall present during installation. Default is to have no license page.",
+      "path": "file"
+    },
+    {
+      "key": "windows-installer-no-user-change-install-dir",
+      "label": "禁止修改安装目录",
+      "group": "installer",
+      "kind": "flag",
+      "hint": " Do not allow the end user to override the default installation directory. Default is to allow it."
+    },
+    {
+      "key": "windows-installer-mode",
+      "label": "安装范围",
+      "group": "installer",
+      "kind": "choice",
+      "hint": " Installation scope. \"multiuser\" lets the end user choose between per-user and all-users (default), \"user\" forces a per-user install with no UAC prompt, \"machine\" forces an all-users install requiring admin elevation.",
+      "choices": [
+        "multiuser",
+        "user",
+        "machine"
+      ]
+    },
+    {
+      "key": "linux-create-installer",
+      "label": "创建 AppImage",
+      "group": "installer",
+      "kind": "flag",
+      "hint": " Create a Linux AppImage installer for the compiled standalone or onefile result. If not given, no installer is created."
+    },
+    {
+      "key": "linux-installer-appimagetool-path",
+      "label": "AppImage 工具路径",
+      "group": "installer",
+      "kind": "text",
+      "hint": " The appimagetool binary to use or the directory it lives in. By default it is searched in 'PATH', and then a cached download of the official upstream release is used.",
+      "path": "file"
+    },
+    {
+      "key": "linux-installer-output",
+      "label": "AppImage 输出",
+      "group": "installer",
+      "kind": "text",
+      "hint": " Filename of the AppImage to create. Defaults to the dist folder name with an architecture suffix and '.AppImage' extension in the output directory.",
+      "path": "file",
+      "output": true
+    },
+    {
+      "key": "enable-plugins",
+      "label": "启用 Nuitka 插件",
+      "group": "plugins",
+      "kind": "list",
+      "hint": " Enabled plugins. Must be plug-in names. Use '--pluginlist' to query the full list and exit. Default empty."
+    },
+    {
+      "key": "disable-plugins",
+      "label": "禁用 Nuitka 插件",
+      "group": "plugins",
+      "kind": "list",
+      "hint": " Disabled plugins. Must be plug-in names. Use '-- plugin-list' to query the full list and exit. Most standard plugins are not a good idea to disable. Default empty."
+    },
+    {
+      "key": "user-plugin",
+      "label": "自定义 Nuitka 插件文件",
+      "group": "plugins",
+      "kind": "list",
+      "hint": "The file name of user plugin. Can be given multiple times. Default empty.",
+      "path": "file"
+    },
+    {
+      "key": "plugin-list",
+      "label": "列出 Nuitka 插件",
+      "group": "plugins",
+      "kind": "flag",
+      "hint": "Show list of all available plugins and exit. Defaults to off."
+    },
+    {
+      "key": "plugin-no-detection",
+      "label": "禁用插件探测提示",
+      "group": "plugins",
+      "kind": "flag",
+      "hint": " Plugins can detect if they might be used, and the you can disable the warning via \"--disable-plugin=pluginthat-warned\", or you can use this option to disable the mechanism entirely, which also speeds up compilation slightly of course as this detection code is run in vain once you are certain of which plugins to use. Defaults to off."
+    },
+    {
+      "key": "module-parameter",
+      "label": "模块参数",
+      "group": "plugins",
+      "kind": "list",
+      "hint": " Provide a module parameter. You are asked by some packages to provide extra decisions. Format is currently --module-parameter=module.name-optionname=value Default empty."
+    },
+    {
+      "key": "show-source-changes",
+      "label": "显示源码变更",
+      "group": "plugins",
+      "kind": "list",
+      "hint": " Show source changes to original Python file content before compilation. Mostly intended for developing plugins and Nuitka package configuration. Use e.g. '-- show-source-changes=numpy' to see all changes below a given namespace. This accepts patterns, so use '*' to see everything which can get a lot. Default empty."
+    },
+    {
+      "key": "target",
+      "label": "交叉编译目标",
+      "group": "compiler",
+      "kind": "choice",
+      "hint": " Cross compilation target. Highly experimental and in development, not supposed to work yet. The default is 'native'; the cross targets are 'wasm32-wasi' and 'i686-w64-mingw32'.",
+      "choices": [
+        "native",
+        "wasm32-wasi",
+        "i686-w64-mingw32"
+      ]
+    },
+    {
+      "key": "wasi-python-prefix",
+      "label": "WASI Python 目录",
+      "group": "compiler",
+      "kind": "text",
+      "hint": " Directory of a WASI CPython installation to use with ' --target=wasm32-wasi'. When not given, Nuitka downloads and caches a matching prebuilt WASI Python. Default empty.",
+      "path": "directory"
+    },
+    {
+      "key": "win32-python-exe",
+      "label": "Windows 32 位 Python",
+      "group": "compiler",
+      "kind": "text",
+      "hint": " Path of the 32-bit Windows Python executable to use with '--target=i686-w64-mingw32'. Nuitka starts it to determine the target Python prefix and library paths. Default empty.",
+      "path": "file"
+    },
+    {
+      "key": "wasi-sdk-path",
+      "label": "WASI SDK 目录",
+      "group": "compiler",
+      "kind": "text",
+      "hint": " Directory of a WASI SDK installation to use with '-- target=wasm32-wasi'. When not given, Nuitka downloads and caches WASI SDK 20. Default empty.",
+      "path": "directory"
+    },
+    {
+      "key": "show-anti-bloat-changes",
+      "label": "显示 Anti-bloat 修改",
+      "group": "plugins",
+      "kind": "flag",
+      "hint": " Annotate what changes are done by the plugin."
+    },
+    {
+      "key": "noinclude-setuptools-mode",
+      "label": "setuptools 处理策略",
+      "group": "plugins",
+      "kind": "text",
+      "hint": " What to do if a 'setuptools' or import is encountered. This package can be big with dependencies, and should definitely be avoided. Also handles 'setuptools_scm'."
+    },
+    {
+      "key": "noinclude-pytest-mode",
+      "label": "pytest 处理策略",
+      "group": "plugins",
+      "kind": "text",
+      "hint": " What to do if a 'pytest' import is encountered. This package can be big with dependencies, and should definitely be avoided. Also handles 'nose' imports."
+    },
+    {
+      "key": "noinclude-unittest-mode",
+      "label": "unittest 处理策略",
+      "group": "plugins",
+      "kind": "text",
+      "hint": " What to do if a unittest import is encountered. This package can be big with dependencies, and should definitely be avoided."
+    },
+    {
+      "key": "noinclude-pydoc-mode",
+      "label": "pydoc 处理策略",
+      "group": "plugins",
+      "kind": "text",
+      "hint": " What to do if a pydoc import is encountered. This package use is mark of useless code for deployments and should be avoided."
+    },
+    {
+      "key": "noinclude-IPython-mode",
+      "label": "IPython 处理策略",
+      "group": "plugins",
+      "kind": "text",
+      "hint": " What to do if a IPython import is encountered. This package can be big with dependencies, and should definitely be avoided."
+    },
+    {
+      "key": "noinclude-dask-mode",
+      "label": "dask 处理策略",
+      "group": "plugins",
+      "kind": "text",
+      "hint": " What to do if a 'dask' import is encountered. This package can be big with dependencies, and should definitely be avoided."
+    },
+    {
+      "key": "noinclude-numba-mode",
+      "label": "numba 处理策略",
+      "group": "plugins",
+      "kind": "text",
+      "hint": " What to do if a 'numba' import is encountered. This package can be big with dependencies, and should definitely be avoided."
+    },
+    {
+      "key": "noinclude-default-mode",
+      "label": "默认 Anti-bloat 策略",
+      "group": "plugins",
+      "kind": "text",
+      "hint": " This actually provides the default \"warning\" value for above options, and can be used to turn all of these on."
+    },
+    {
+      "key": "noinclude-custom-mode",
+      "label": "自定义包处理策略",
+      "group": "plugins",
+      "kind": "list",
+      "hint": " What to do if a specific import is encountered. Format is module name, which can and should be a top level package and then one choice, \"error\", \"warning\", e.g. PyQt5:error."
+    },
+    {
+      "key": "gi-version",
+      "label": "GI 命名空间版本",
+      "group": "plugins",
+      "kind": "list",
+      "hint": " Specify the version of a gi namespace to compile against, e.g. \"Gtk=3.0\". This is required for namespaces that have multiple installed versions, unless the version is dictated by a parent namespace. Repeat this option for multiple namespaces. It must match the version that the program selects with \"gi.require_version\" at runtime."
+    },
+    {
+      "key": "numba-enable-jit",
+      "label": "允许 Numba JIT",
+      "group": "plugins",
+      "kind": "choice",
+      "hint": " Whether to enable the JIT of 'numba'. Defaults to 'no' in standalone mode and 'yes' otherwise.",
+      "choices": [
+        "yes",
+        "no"
+      ]
+    },
+    {
+      "key": "playwright-include-browser",
+      "label": "Playwright 浏览器",
+      "group": "plugins",
+      "kind": "list",
+      "hint": " Playwright browser to include by name. Can be specified multiple times. Use \"all\" to include all installed browsers or use \"none\" to exclude all browsers."
+    },
+    {
+      "key": "spacy-language-model",
+      "label": "spaCy 语言模型",
+      "group": "plugins",
+      "kind": "list",
+      "hint": " Spacy language models to use. Can be specified multiple times. Use 'all' to include all downloaded models."
+    }
+  ]
+}

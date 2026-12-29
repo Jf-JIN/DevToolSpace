@@ -1,0 +1,42 @@
+[
+  {
+    "name": "ui.navigation",
+    "reason": ""
+  },
+  {
+    "name": "ui.project",
+    "reason": ""
+  },
+  {
+    "name": "ui.step",
+    "reason": ""
+  },
+  {
+    "name": "ui.window",
+    "reason": ""
+  },
+  {
+    "name": "ui.dialogs",
+    "reason": ""
+  },
+  {
+    "name": "ui.clipboard",
+    "reason": ""
+  },
+  {
+    "name": "workspace.read",
+    "reason": ""
+  },
+  {
+    "name": "workspace.write",
+    "reason": ""
+  },
+  {
+    "name": "workspace.variables",
+    "reason": "仅在导入弹窗点击“读取项目变量”时, 用于还原命令中的变量. "
+  },
+  {
+    "name": "storage",
+    "reason": ""
+  }
+]

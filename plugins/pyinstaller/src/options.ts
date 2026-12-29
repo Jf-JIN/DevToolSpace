@@ -1,0 +1,62 @@
+export const PYINSTALLER_REFERENCE_VERSION = '6.22.3';
+export const OPTION_GROUPS = { output: '输入与输出', bundle: '资源与依赖', optimize: '优化与调试', windows: 'Windows', macos: 'macOS', runtime: '运行与日志' } as const;
+export type OptionGroup = keyof typeof OPTION_GROUPS;
+export type OptionDefinition = { key: string; label: string; aliases?: string[]; group: OptionGroup; kind: 'flag' | 'text' | 'choice' | 'list' | 'mapping' | 'repeat-choice';
+  hint: string; choices?: readonly string[]; path?: 'file' | 'directory'; spec?: boolean; platform?: 'windows' | 'macos'; defaultSpec?: boolean };
+const option = (key: string, label: string, group: OptionGroup, kind: OptionDefinition['kind'], hint: string, extras: Partial<OptionDefinition> = {}): OptionDefinition => ({ key, label, group, kind, hint, ...extras });
+// Public CLI grammar, checked against the official 6.22.3 usage reference.
+export const OPTIONS: readonly OptionDefinition[] = [
+  option('onedir', '目录模式', 'output', 'flag', '将程序及依赖输出到同一个目录. ', { aliases: ['-D'], defaultSpec: true }),
+  option('onefile', '单文件模式', 'output', 'flag', '将程序及依赖封装为一个可执行文件. ', { aliases: ['-F'] }),
+  option('name', '程序名称', 'output', 'text', '未指定时采用第一个入口文件的文件名. ', { aliases: ['-n'] }),
+  option('specpath', 'SPEC 输出目录', 'output', 'text', '保存自动生成的 SPEC 文件. ', { path: 'directory' }),
+  option('contents-directory', '依赖目录名称', 'output', 'text', '目录模式的依赖子目录名称; 设为 . 使用旧版平铺布局. '),
+  option('distpath', '程序输出目录', 'output', 'text', '默认 ./dist. ', { path: 'directory', spec: true }),
+  option('workpath', '构建缓存目录', 'output', 'text', '默认 ./build, 保存临时文件与构建日志. ', { path: 'directory', spec: true }),
+  option('add-data', '附加资源', 'bundle', 'mapping', '源文件或目录与包内目标目录; 每行生成一次 --add-data. '),
+  option('add-binary', '附加二进制', 'bundle', 'mapping', 'DLL、共享库等文件与包内目标目录. '),
+  option('paths', '模块搜索目录', 'bundle', 'list', '可添加多个模块搜索目录. ', { aliases: ['-p'], path: 'directory' }),
+  option('hidden-import', '隐藏导入', 'bundle', 'list', '静态分析无法发现的模块. ', { aliases: ['--hiddenimport'] }),
+  option('collect-submodules', '收集子模块', 'bundle', 'list', '收集指定包的全部子模块. '),
+  option('collect-data', '收集包数据', 'bundle', 'list', '收集指定包的数据文件. ', { aliases: ['--collect-datas'] }),
+  option('collect-binaries', '收集包二进制', 'bundle', 'list', '收集指定包的二进制文件. '),
+  option('collect-all', '收集整个包', 'bundle', 'list', '收集指定包的子模块、数据和二进制. '),
+  option('copy-metadata', '复制包元数据', 'bundle', 'list', '复制指定包的元数据. '),
+  option('recursive-copy-metadata', '递归复制元数据', 'bundle', 'list', '同时复制指定包及其依赖的元数据. '),
+  option('additional-hooks-dir', '额外 Hook 目录', 'bundle', 'list', '查找自定义 Hook 的目录. ', { path: 'directory' }),
+  option('runtime-hook', '运行时 Hook', 'bundle', 'list', '程序启动前执行的 Hook 文件. ', { path: 'file' }),
+  option('exclude-module', '排除模块', 'bundle', 'list', '不收集指定模块或包. '),
+  option('splash', '启动画面', 'bundle', 'text', '指定启动画面的图片. ', { path: 'file' }),
+  option('splash-center', '启动画面位置', 'bundle', 'choice', '启动画面的居中方式. ', { choices: ['primary', 'default', 'virtual', 'active'] }),
+  option('debug', '调试输出', 'optimize', 'repeat-choice', '可同时启用多种调试输出; all 包含其余三种. ', { aliases: ['-d'], choices: ['all', 'imports', 'bootloader', 'noarchive'] }),
+  option('optimize', '字节码优化', 'optimize', 'choice', '-1 不主动设置优化; 0、1、2 对应 Python 优化等级. ', { choices: ['-1', '0', '1', '2'] }),
+  option('python-option', 'Python 运行选项', 'optimize', 'list', '传给打包程序内解释器的选项, 例如 u、v、O、W ignore、X utf8、hash_seed=1. '),
+  option('strip', '移除符号表', 'optimize', 'flag', '压缩符号表; 不建议用于 Windows. ', { aliases: ['-s'] }),
+  option('noupx', '禁用 UPX', 'optimize', 'flag', '即使存在 UPX 也不使用. '),
+  option('upx-exclude', 'UPX 排除项', 'optimize', 'list', '不压缩匹配的二进制文件, 支持通配符. '),
+  option('upx-dir', 'UPX 目录', 'optimize', 'text', '使用指定目录中的 UPX. ', { path: 'directory', spec: true }),
+  option('console', '显示控制台', 'windows', 'flag', 'Windows / macOS 的控制台模式; .pyw 在 Windows 下会强制无控制台. ', { aliases: ['-c', '--nowindowed'], defaultSpec: true }),
+  option('windowed', '隐藏控制台', 'windows', 'flag', 'Windows 无控制台; macOS 同时创建 .app. ', { aliases: ['-w', '--noconsole'] }),
+  option('hide-console', '控制台自动处理', 'windows', 'choice', '控制台模式启动后自动隐藏或最小化自有控制台. ', { choices: ['hide-early', 'minimize-early', 'hide-late', 'minimize-late'], platform: 'windows' }),
+  option('icon', '程序图标', 'windows', 'list', '支持 ICO、ICNS、图片、EXE,ID 或 NONE; 可以添加多个. ', { aliases: ['-i'], path: 'file' }),
+  option('disable-windowed-traceback', '关闭窗口模式异常回溯', 'windows', 'flag', '无控制台模式不显示未处理异常的回溯内容. '),
+  option('version-file', '版本资源文件', 'windows', 'text', '嵌入 Windows 版本资源. ', { path: 'file', platform: 'windows' }),
+  option('manifest', '清单文件 / XML', 'windows', 'text', '可以填写 Manifest 文件路径或完整 XML. ', { aliases: ['-m'], platform: 'windows' }),
+  option('resource', 'Windows 资源', 'windows', 'list', '格式 FILE[,TYPE[,NAME[,LANGUAGE]]]; 可以添加多项. ', { aliases: ['-r'], path: 'file', platform: 'windows' }),
+  option('uac-admin', '请求管理员权限', 'windows', 'flag', '程序启动时请求提升权限. ', { platform: 'windows' }),
+  option('uac-uiaccess', 'UIAccess', 'windows', 'flag', '为程序清单设置 UIAccess. ', { platform: 'windows' }),
+  option('argv-emulation', '模拟 argv', 'macos', 'flag', '将 macOS 初始文档 / URL 打开事件转换为参数. ', { platform: 'macos' }),
+  option('osx-bundle-identifier', 'Bundle 标识', 'macos', 'text', '例如 com.example.app. ', { platform: 'macos' }),
+  option('target-architecture', '目标架构', 'macos', 'choice', '需要所选 Python 支持对应架构. ', { aliases: ['--target-arch'], choices: ['x86_64', 'arm64', 'universal2'], platform: 'macos' }),
+  option('codesign-identity', '签名身份', 'macos', 'text', '指定 macOS 代码签名身份. ', { platform: 'macos' }),
+  option('osx-entitlements-file', 'Entitlements 文件', 'macos', 'text', '签名使用的授权文件. ', { path: 'file', platform: 'macos' }),
+  option('runtime-tmpdir', '运行时解压目录', 'runtime', 'text', '单文件程序解压到此目录; POSIX 下不会由 Bootloader 展开环境变量. '),
+  option('bootloader-ignore-signals', '忽略转发信号', 'runtime', 'flag', 'Bootloader 不向子进程重复转发信号. '),
+  option('noconfirm', '覆盖输出时不再询问', 'runtime', 'flag', '允许替换已有输出. ', { aliases: ['-y'], spec: true }),
+  option('clean', '构建前清理缓存', 'runtime', 'flag', '清理 PyInstaller 缓存和构建临时文件. ', { spec: true }),
+  option('log-level', '日志级别', 'runtime', 'choice', '构建日志的详细程度. ', { choices: ['TRACE', 'DEBUG', 'INFO', 'WARN', 'DEPRECATION', 'ERROR', 'FATAL'], spec: true }),
+  option('help', '命令帮助', 'runtime', 'flag', '输出 PyInstaller 参数帮助. ', { aliases: ['-h'], spec: true }),
+  option('version', '输出版本', 'runtime', 'flag', '输出 PyInstaller 版本. ', { aliases: ['-v'], spec: true }),
+];
+export const OPTION_BY_KEY = Object.fromEntries(OPTIONS.map(option => [option.key, option]));
+export const OPTION_BY_ALIAS = Object.fromEntries(OPTIONS.flatMap(option => ['--' + option.key, ...(option.aliases ?? [])].map(alias => [alias, option])));

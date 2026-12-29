@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-trace-plugin-window"
+description = "Enables the trace_plugin_window command without any pre-configured scope."
+commands.allow = ["trace_plugin_window"]
+
+[[permission]]
+identifier = "deny-trace-plugin-window"
+description = "Denies the trace_plugin_window command without any pre-configured scope."
+commands.deny = ["trace_plugin_window"]

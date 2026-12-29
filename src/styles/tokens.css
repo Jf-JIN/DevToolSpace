@@ -1,0 +1,10 @@
+:root {
+  --accent: #e9895c; --nav: #ffd9bd; --sidebar: #fffaf2; --page: #fff; --surface: #fff;
+  --text: #29394a; --muted: #7b8896; --line: #e9e7e2; --terminal: #202a38;
+  --accent-hover: color-mix(in srgb, var(--accent), #8a4218 18%); --accent-soft: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  --secondary: color-mix(in srgb, var(--text) 80%, var(--muted)); --green: #439b7c; --red: #cf5962;
+  --font-body: 14px; --font-h1: 20px; --font-h2: 16px; --font-label: 13px; --font-caption: 12px; --font-code: 14px;
+  --radius: 4px; --shadow: 0 6px 24px #24364c16;
+  font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  font-size: var(--font-body); color: var(--text); background: var(--page); font-synthesis: none; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased;
+}

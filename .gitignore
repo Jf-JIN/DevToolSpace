@@ -142,3 +142,14 @@ playwright-report/
 .runtime/
 .temp/
 tmp/
+*.lock
+.cargo/
+docs/
+*-lock.json
+*.cmd
+
+# Generated public plugin SDK; authored in src/plugin-sdk
+/artifacts/
+/plugin-tools/
+/plugins/*/plugin.generated.json
+/src/plugins/devkit.generated.json

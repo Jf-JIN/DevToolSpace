@@ -1,0 +1,13 @@
+[package]
+name = "scheduler"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+dts-core = { package = "core", path = "../core" }
+runtime = { path = "../runtime" }
+workflow = { path = "../workflow" }
+executor = { path = "../executor" }
+transport = { path = "../transport" }
+tokio = { workspace = true }
+tokio-util = { workspace = true }

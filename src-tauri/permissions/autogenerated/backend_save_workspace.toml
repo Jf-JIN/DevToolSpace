@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-backend-save-workspace"
+description = "Enables the backend_save_workspace command without any pre-configured scope."
+commands.allow = ["backend_save_workspace"]
+
+[[permission]]
+identifier = "deny-backend-save-workspace"
+description = "Denies the backend_save_workspace command without any pre-configured scope."
+commands.deny = ["backend_save_workspace"]

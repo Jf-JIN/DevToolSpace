@@ -1,0 +1,15 @@
+export const CORE_PERMISSIONS = {
+  'ui.navigation': { label: '工具侧栏入口', description: '注册右侧工具窗口入口, 同一插件的多个入口合并为一个按钮. ' },
+  'ui.project': { label: '项目工具面板', description: '提供项目相关工具; 界面统一在右侧工具窗口中展示. ' },
+  'ui.toolbar': { label: '工具栏扩展', description: '声明的工具操作统一从此插件的右侧工具窗口进入. ' },
+  'ui.step': { label: '步骤工具入口', description: '提供步骤编辑工具; 界面统一从右侧工具窗口打开. ' },
+  'ui.window': { label: '独立窗口', description: '通过宿主打开此插件的独立窗口. ' },
+  'ui.dialogs': { label: '文件选择与导入导出', description: '打开系统文件选择窗口, 读取用户选择的命令文本, 或由用户选择位置导出文本. ' },
+  'ui.clipboard': { label: '写入剪贴板', description: '将插件生成的文本、命令或计算结果复制到剪贴板. ' },
+  'workspace.read': { label: '读取项目摘要', description: '读取授权项目的名称、流程、步骤数量与服务器名称; 不含密码、变量值或私钥. ' },
+  'workspace.write': { label: '添加命令步骤', description: '向授权项目中的流程追加本地命令步骤, 作为未保存草稿. ' },
+  'workspace.variables': { label: '读取项目变量值', description: '读取授权项目的变量与默认本地环境变量, 用于静态命令解析; 变量值可能含敏感信息. ' },
+  'storage': { label: '插件存储', description: '读写此插件自己的设置, 不可访问其他插件. ' },
+  'storage.secrets': { label: '系统安全存储', description: '通过宿主读写此插件的秘密值，由系统凭据库保护；不可读取其他插件的密钥。' },
+  'compute.local': { label: '本地隔离计算', description: '在隔离的 Web Worker 中运行本地计算与 WebAssembly，不授予联网或后端命令执行权限。' },
+} as const;

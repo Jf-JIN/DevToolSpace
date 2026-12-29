@@ -1,0 +1,46 @@
+{
+  "id": "devtoolspace.nuitka",
+  "name": "Nuitka",
+  "version": "1.1.0",
+  "apiVersion": 1,
+  "author": "DevToolSpace",
+  "description": "Nuitka 全参数编辑、快速配置、命令导入导出与可复用参数模板. ",
+  "icon": "nuitka.svg",
+  "contributes": {
+    "navigation": [
+      {
+        "id": "build",
+        "title": "Nuitka",
+        "view": "main"
+      }
+    ],
+    "project": [
+      {
+        "id": "build",
+        "title": "Nuitka",
+        "view": "main"
+      }
+    ],
+    "toolbar": [],
+    "step": [
+      {
+        "id": "build",
+        "title": "Nuitka",
+        "view": "main"
+      }
+    ]
+  },
+  "views": [
+    {
+      "id": "main",
+      "title": "Nuitka",
+      "html": "dist/index.html",
+      "css": [
+        "dist/plugin.css"
+      ],
+      "js": [
+        "dist/plugin.js"
+      ]
+    }
+  ]
+}

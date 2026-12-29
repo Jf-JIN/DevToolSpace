@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-backend-validate-import"
+description = "Enables the backend_validate_import command without any pre-configured scope."
+commands.allow = ["backend_validate_import"]
+
+[[permission]]
+identifier = "deny-backend-validate-import"
+description = "Denies the backend_validate_import command without any pre-configured scope."
+commands.deny = ["backend_validate_import"]

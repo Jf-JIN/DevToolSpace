@@ -1,0 +1,19 @@
+[package]
+name = "service"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+dts-core = { package = "core", path = "../core" }
+workflow = { path = "../workflow" }
+scheduler = { path = "../scheduler" }
+storage = { path = "../storage" }
+runtime = { path = "../runtime" }
+transport = { path = "../transport" }
+config = { path = "../config" }
+executor = { path = "../executor" }
+tokio = { workspace = true }
+serde_json = { workspace = true }
+ts-rs = { workspace = true }
+tokio-util = { workspace = true }
+utils = { path = "../utils" }

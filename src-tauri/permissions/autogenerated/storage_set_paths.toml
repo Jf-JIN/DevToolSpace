@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-storage-set-paths"
+description = "Enables the storage_set_paths command without any pre-configured scope."
+commands.allow = ["storage_set_paths"]
+
+[[permission]]
+identifier = "deny-storage-set-paths"
+description = "Denies the storage_set_paths command without any pre-configured scope."
+commands.deny = ["storage_set_paths"]

@@ -1,0 +1,10 @@
+[package]
+name = "storage"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+dts-core = { package = "core", path = "../core" }
+workflow = { path = "../workflow" }
+serde = { workspace = true }
+serde_json = { workspace = true }

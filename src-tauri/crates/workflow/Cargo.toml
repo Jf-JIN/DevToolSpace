@@ -1,0 +1,11 @@
+[package]
+name = "workflow"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+dts-core = { package = "core", path = "../core" }
+serde_json = { workspace = true }
+chrono = { workspace = true }
+getrandom = "0.3.4"
+regex = "1"

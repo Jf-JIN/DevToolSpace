@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-backend-input"
+description = "Enables the backend_input command without any pre-configured scope."
+commands.allow = ["backend_input"]
+
+[[permission]]
+identifier = "deny-backend-input"
+description = "Denies the backend_input command without any pre-configured scope."
+commands.deny = ["backend_input"]

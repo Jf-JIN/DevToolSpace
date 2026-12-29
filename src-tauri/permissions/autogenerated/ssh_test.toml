@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-ssh-test"
+description = "Enables the ssh_test command without any pre-configured scope."
+commands.allow = ["ssh_test"]
+
+[[permission]]
+identifier = "deny-ssh-test"
+description = "Denies the ssh_test command without any pre-configured scope."
+commands.deny = ["ssh_test"]

@@ -1,0 +1,11 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "plugin-windows",
+  "description": "Trusted plugin window shell; plugin content runs in a sandboxed iframe and receives no Tauri API.",
+  "windows": ["plugin-*"],
+  "permissions": [
+    "allow-show-ready-window", "allow-trace-plugin-window",
+    "core:window:allow-show", "core:window:allow-destroy",
+    "core:event:allow-listen", "core:event:allow-unlisten", "core:event:allow-emit-to"
+  ]
+}

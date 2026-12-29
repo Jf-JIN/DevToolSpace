@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-backend-histories"
+description = "Enables the backend_histories command without any pre-configured scope."
+commands.allow = ["backend_histories"]
+
+[[permission]]
+identifier = "deny-backend-histories"
+description = "Denies the backend_histories command without any pre-configured scope."
+commands.deny = ["backend_histories"]

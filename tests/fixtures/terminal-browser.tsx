@@ -1,0 +1,32 @@
+import { createRoot } from 'react-dom/client';
+import { useRef, useState } from 'react';
+import { ScriptEditor, type ScriptEditorHandle } from '../../src/components/ScriptEditor';
+import { EditorView } from '@codemirror/view';
+import { Terminal } from '@xterm/xterm';
+import { AnsiTerminal } from '../../src/components/AnsiTerminal';
+import { FeedbackProvider } from '../../src/components/Feedback';
+import { Modal } from '../../src/components/Modal';
+import { suppressDefaultContextMenu } from '../../src/utils/context-menu';
+import type { LogEntry } from '../../src/types';
+import { TimeoutControl } from '../../src/features/workflow/TimeoutControl';
+import { useTerminalPreferences } from '../../src/hooks/useTerminalPreferences';
+import { desktop } from '../../src/api/desktop';
+import { ansiLogChunks } from '../../src/utils/ansi';
+import '../../src/styles/global.css';
+import '../../src/styles/workspace.css';
+const testWindow = window as unknown as { term: Terminal; copies: string[]; appendLog: (text: string, stream?: LogEntry['stream'], task?: string) => void };
+testWindow.copies = []; desktop.copyPluginText = async text => { testWindow.copies.push(text); };
+suppressDefaultContextMenu(window);
+const open = Terminal.prototype.open;
+Terminal.prototype.open = function(...args) { testWindow.term = this; return open.apply(this,args); };
+const initial = ['COPY_ME_FIRST\nCOPY_', 'ME_SECOND\r', '\n\x1b[32mGREEN_LINE\x1b[0m\n'].map(text => ({ timestamp: '2026-12-26T12:34:56Z', task_id:'a', stream:'Stdout' as const, text }));
+function Check() {
+  (window as any).scriptEditor=()=>EditorView.findFromDOM(document.querySelector('.cm-editor')!);
+  const editorRef=useRef<ScriptEditorHandle|null>(null);const [script,setScript]=useState('alpha\nbeta\ngamma');
+  const prefs=useTerminalPreferences(); const [timeout,setTimeout]=useState(0);
+  const [logs,setLogs] = useState<LogEntry[]>(initial), [modal,setModal] = useState(false);
+  testWindow.appendLog = (text,stream='Stdout',task='a') => setLogs(old=>[...old,{timestamp:'2026-12-26T12:34:57Z',task_id:task,stream,text}]);
+  const terminal = <div style={{height:350,width:800,display:'flex'}}><AnsiTerminal chunks={ansiLogChunks(logs)} viewKey="test" follow={false} label="复制测试终端" /></div>;
+  return <><label><input aria-label="自动复制" type="checkbox" checked={prefs.copyOnSelect} onChange={event=>prefs.setCopyOnSelect(event.target.checked)} />选中即复制</label><label><input aria-label="脚本换行测试" type="checkbox" checked={prefs.scriptWrap} onChange={e=>prefs.setScriptWrap(e.target.checked)}/>脚本换行</label><label><input aria-label="终端换行测试" type="checkbox" checked={prefs.terminalWrap} onChange={e=>prefs.setTerminalWrap(e.target.checked)}/>终端换行</label><TimeoutControl timeout={timeout} onChange={setTimeout}/><button onClick={()=>setModal(true)}>模态终端</button>{modal ? <Modal title="模态终端" onClose={()=>setModal(false)}>{terminal}</Modal> : terminal}<div style={{height:180,width:800}}><ScriptEditor kind="Sh" value={script} onChange={setScript} editorRef={editorRef}/></div></>;
+}
+createRoot(document.getElementById('root')!).render(<FeedbackProvider><Check/></FeedbackProvider>);

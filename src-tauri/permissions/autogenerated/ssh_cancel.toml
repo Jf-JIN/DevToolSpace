@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-ssh-cancel"
+description = "Enables the ssh_cancel command without any pre-configured scope."
+commands.allow = ["ssh_cancel"]
+
+[[permission]]
+identifier = "deny-ssh-cancel"
+description = "Denies the ssh_cancel command without any pre-configured scope."
+commands.deny = ["ssh_cancel"]

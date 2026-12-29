@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-storage-bootstrap"
+description = "Enables the storage_bootstrap command without any pre-configured scope."
+commands.allow = ["storage_bootstrap"]
+
+[[permission]]
+identifier = "deny-storage-bootstrap"
+description = "Denies the storage_bootstrap command without any pre-configured scope."
+commands.deny = ["storage_bootstrap"]

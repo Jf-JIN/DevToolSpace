@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-remember-main-window-size"
+description = "Enables the remember_main_window_size command without any pre-configured scope."
+commands.allow = ["remember_main_window_size"]
+
+[[permission]]
+identifier = "deny-remember-main-window-size"
+description = "Denies the remember_main_window_size command without any pre-configured scope."
+commands.deny = ["remember_main_window_size"]

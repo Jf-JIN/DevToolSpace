@@ -1,0 +1,11 @@
+{
+  "id": "example.react-commands",
+  "name": "React Command Notes",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "author": "Your name",
+  "description": "A standalone React/TypeScript plugin using the exported SDK.",
+  "icon": "icon.svg",
+  "contributes": { "navigation": [{ "id": "commands", "title": "React Commands", "view": "main" }] },
+  "views": [{ "id": "main", "title": "React Command Notes", "html": "index.html", "css": ["plugin.css"], "js": ["plugin.js"] }]
+}

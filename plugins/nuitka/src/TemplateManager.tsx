@@ -1,0 +1,68 @@
+import {localizeOption,usePluginText} from './localization';
+import { useState } from 'react';
+import { Select } from '../../../plugin-tools/ui/Select';
+import type { DevToolSpacePluginSDK } from '../../../plugin-tools/index';
+import { CapabilityButton } from './access';
+import { Field, Modal, PathInput, Rows, errorMessage } from './controls';
+import { OPTIONS, OPTION_GROUPS, type OptionDefinition } from './options';
+import { newNuitkaConfig, optionList, optionText, setOption, type OptionValue, type NuitkaConfig } from './model';
+import { OptionValuesEditor } from './OptionValuesEditor';
+import { TEMPLATE_FIELDS, applyTemplate, captureTemplate, duplicateTemplate, importTemplates, putTemplate, removeTemplate, templateFields, type NuitkaTemplate, type TemplateField, type TemplateLibrary } from './templates';
+
+type Editor = { id?: string; name: string; config: NuitkaConfig; fields: TemplateField[]; options: string[]; asDefault: boolean };
+type Props = { sdk: DevToolSpacePluginSDK; config: NuitkaConfig; library: TemplateLibrary; onSave(value: TemplateLibrary): Promise<TemplateLibrary>; onRefresh(): Promise<void>; onLoad(template: NuitkaTemplate): void; onClose(): void };
+const configured = (value: OptionValue | undefined) => value !== undefined && value !== false && (!Array.isArray(value) || value.length > 0);
+
+export function TemplateManager({ sdk, config, library, onSave, onRefresh, onLoad, onClose }: Props) {
+  const tr=usePluginText();
+  const localizedOptions=OPTIONS.map(def=>localizeOption(def,tr));
+
+  const [editor,setEditor]=useState<Editor|null>(null),[search,setSearch]=useState(''),[onlyConfigured,setOnlyConfigured]=useState(true);
+  const [error,setError]=useState(''),[notice,setNotice]=useState(''),[busy,setBusy]=useState(false);
+  const [listEditing,setListEditing]=useState<OptionDefinition|null>(null),[loading,setLoading]=useState<NuitkaTemplate|null>(null),[removing,setRemoving]=useState<NuitkaTemplate|null>(null);
+  async function perform(operation:()=>Promise<unknown>, message='') { setBusy(true);setError('');setNotice('');try{await operation();if(message)setNotice(message);return true;}catch(reason){setError(errorMessage(reason));return false;}finally{setBusy(false);} }
+  function edit(template?:NuitkaTemplate,fromCurrent=false){
+    setError('');setNotice('');setSearch('');setOnlyConfigured(true);
+    const snapshot=template&&!fromCurrent?applyTemplate(newNuitkaConfig(),template):structuredClone(config);
+    setEditor({id:template?.id,name:template?.name??'',config:snapshot,fields:template?templateFields(template):[...(config.python?['interpreter' as const]:[]),'platform','shell','mode'],options:template?Object.keys(template.values.options):Object.keys(config.options).filter(key=>configured(config.options[key])),asDefault:!!template&&library.defaultId===template.id});
+  }
+  function update(fn:(draft:Editor)=>void){setEditor(old=>{if(!old)return old;const next=structuredClone(old);fn(next);return next;});setError('');}
+  function option(key:string,value:OptionValue|undefined){update(draft=>setOption(draft.config,key,value));}
+  async function saveEditor(){if(!editor)return;if(await perform(async()=>{const template=captureTemplate(editor.name,editor.config,editor.fields,editor.options,editor.id);await onSave(putTemplate(library,template,editor.asDefault));},tr("模板已保存")))setEditor(null);}
+  const close=()=>{if(!busy){if(editor)setEditor(null);else onClose();}};
+  const alerts=<>{error&&<div className="pi-alert error" role="alert"><span>{tr(error)}</span></div>}{notice&&<div className="pi-alert success" role="status"><span>{tr(notice)}</span></div>}</>;
+
+  function renderValue(definition:OptionDefinition){if(!editor)return null;const key=definition.key,value=editor.config.options[key];
+    if(definition.kind==='flag')return <Select aria-label={tr("模板参数 --{0}", [key])} value={value===true?'enabled':'default'} onChange={event=>option(key,event.target.value==='enabled'?true:undefined)}><option value="default">{tr("默认 / 不设置")}</option><option value="enabled">{tr("启用")}</option></Select>;
+    if(definition.kind==='choice')return <Select aria-label={tr("模板参数 --{0}", [key])} value={optionText(editor.config,key)} onChange={event=>option(key,event.target.value||undefined)}><option value="">{tr("默认")}</option>{optionText(editor.config,key)&&!definition.choices?.includes(optionText(editor.config,key))&&<option value={optionText(editor.config,key)}>{optionText(editor.config,key)}</option>}{definition.choices?.map(choice=><option key={choice}>{choice}</option>)}</Select>;
+    if(['list','mapping','repeat-choice'].includes(definition.kind))return <button type="button" title={optionList(editor.config,key).join('\n')||definition.hint} onClick={()=>setListEditing(definition)}>{tr("编辑列表 [{0}]", [optionList(editor.config,key).length])}</button>;
+    if(definition.path)return <PathInput sdk={sdk} onError={e=>setError(errorMessage(e))} label={tr("模板参数 --{0}", [key])} kind={definition.path} value={optionText(editor.config,key)} onChange={value=>option(key,value||undefined)}/>;
+    return <input aria-label={tr("模板参数 --{0}", [key])} value={optionText(editor.config,key)} onChange={event=>option(key,event.target.value||undefined)} spellCheck={false}/>;
+  }
+  function renderField(field:TemplateField){if(!editor)return null;const c=editor.config;
+    if(field==='interpreter')return <><PathInput sdk={sdk} onError={e=>setError(errorMessage(e))} label={tr("模板 Python")} value={c.python} onChange={value=>update(d=>{d.config.python=value;d.config.launcher={kind:'python',executable:value,args:[]};})}/><span className="pi-muted" title={tr("保留从命令导入的 Python 或 Nuitka 启动方式; 修改 Python 路径会改用 python -m Nuitka.")}>{c.launcher.kind==='executable'?tr("Nuitka 可执行文件启动"):tr("Python 模块启动")}</span></>;
+    if(field==='platform')return <Select aria-label={tr("模板构建平台")} value={c.platform} onChange={e=>update(d=>{d.config.platform=e.target.value as NuitkaConfig['platform'];})}><option value="windows">Windows</option><option value="linux">Linux</option><option value="macos">macOS</option></Select>;
+    if(field==='shell')return <Select aria-label={tr("模板命令格式")} value={c.shell} onChange={e=>update(d=>{d.config.shell=e.target.value as NuitkaConfig['shell'];})}><option value="cmd">CMD</option><option value="powershell">PowerShell 7</option><option value="sh">Shell</option></Select>;
+    if(field==='mode')return <Select aria-label={tr("模板配置界面")} value={c.mode} onChange={e=>update(d=>{d.config.mode=e.target.value as NuitkaConfig['mode'];})}><option value="quick">{tr("快速配置")}</option><option value="fine">{tr("精细配置")}</option></Select>;
+    if(field==='cwd')return <PathInput sdk={sdk} onError={e=>setError(errorMessage(e))} label={tr("模板工作目录")} kind="directory" value={c.cwd} onChange={value=>update(d=>{d.config.cwd=value;})}/>;
+    return <Rows sdk={sdk} onError={e=>setError(errorMessage(e))} label={field==='inputs'?tr("模板入口文件"):tr("模板 运行参数")} kind={field==='inputs'?'file':undefined} values={c[field]} onChange={values=>update(d=>{d.config[field]=values;})}/>;
+  }
+  const options=localizedOptions.filter(def=>editor&&(!onlyConfigured||configured(editor.config.options[def.key])||editor.options.includes(def.key))&&`${def.key} ${def.label} ${OPTION_GROUPS[def.group]}`.toLowerCase().includes(search.toLowerCase()));
+  return <>
+    <Modal title={editor?(editor.id?tr("编辑参数模板: {0}", [editor.name||tr('Untitled')]):tr("保存为参数模板")):tr("参数模板")} wide onClose={close} footer={editor?<><button type="button" disabled={busy} onClick={()=>setEditor(null)}>{tr("取消")}</button><button type="button" className="primary" disabled={busy||!editor.name.trim()||!editor.fields.length&&!editor.options.length} onClick={()=>void saveEditor()}>{busy?tr("保存中…"):tr("保存模板")}</button></>:<><span className="pi-muted">{library.templates.length} / 20</span><button type="button" disabled={busy} onClick={onClose}>{tr("关闭")}</button></>}>
+      {alerts}
+      {editor?<>
+        <div className="pi-grid"><Field label={tr("模板名称")}><input aria-label={tr("模板名称")} maxLength={80} value={editor.name} onChange={event=>update(d=>{d.name=event.target.value;})}/></Field><label className="pi-checkbox" title={tr("只影响没有已保存草稿时的首次打开, 以及后续新建; 不会替换当前工作配置.")}><input type="checkbox" checked={editor.asDefault} onChange={event=>update(d=>{d.asDefault=event.target.checked;})}/>{tr("设为默认模板")}</label></div>
+        <details open><summary title={tr("勾选的字段才会保存、导出和覆盖; 未勾选的项目内容不会进入模板.")}>{tr("基础字段 [{0}]", [editor.fields.length])}</summary><div className="pi-template-fields">{(Object.keys(TEMPLATE_FIELDS) as TemplateField[]).map(field=><div className="pi-template-field" key={field}><label className="pi-checkbox"><input type="checkbox" aria-label={tr("保存{0}", [tr(TEMPLATE_FIELDS[field])])} checked={editor.fields.includes(field)} onChange={event=>update(d=>{d.fields=event.target.checked?[...d.fields,field]:d.fields.filter(k=>k!==field);})}/>{tr(TEMPLATE_FIELDS[field])}</label><fieldset disabled={busy||!editor.fields.includes(field)}>{renderField(field)}</fieldset></div>)}</div></details>
+        <div className="pi-actions"><input aria-label={tr("搜索模板参数")} placeholder={tr("搜索参数")} value={search} onChange={e=>setSearch(e.target.value)}/><label className="pi-checkbox"><input type="checkbox" checked={onlyConfigured} onChange={e=>setOnlyConfigured(e.target.checked)}/>{tr("仅已配置 / 已选")}</label><span className="pi-muted">{tr("已选 {0}", [editor.options.length])}</span></div>
+        <div className="pi-template-options">{options.map(def=><div className="pi-template-field" key={def.key}><label className="pi-checkbox" title={tr(def.label+' · '+def.hint)}><input type="checkbox" aria-label={tr("保存参数 --{0}", [def.key])} checked={editor.options.includes(def.key)} onChange={e=>update(d=>{d.options=e.target.checked?[...d.options,def.key]:d.options.filter(k=>k!==def.key);})}/><code>--{def.key}</code></label><fieldset disabled={busy||!editor.options.includes(def.key)}>{renderValue(def)}</fieldset></div>)}</div>
+      </>:<>
+        <div className="pi-actions"><button type="button" className="primary" disabled={busy||library.templates.length>=20} onClick={()=>edit()}>{tr("当前参数另存为模板")}</button><span className="pi-spacer"/><button type="button" title={tr("重新读取其他窗口保存的模板")} disabled={busy} onClick={()=>void perform(onRefresh,tr("模板已刷新"))}>{tr("刷新")}</button><CapabilityButton permission="ui.dialogs" type="button" disabled={busy} onClick={()=>void perform(async()=>{const file=await sdk.ui.readText();if(file)await onSave(importTemplates(library,JSON.parse(file.contents),tr("Copy suffix")));})}>{tr("导入模板")}</CapabilityButton><CapabilityButton permission="ui.dialogs" type="button" disabled={busy||!library.templates.length} onClick={()=>void perform(async()=>{const path=await sdk.ui.saveText(JSON.stringify(library,null,2)+'\n','nuitka-templates.json');if(path)setNotice(tr("模板已导出"));})}>{tr("导出模板")}</CapabilityButton></div>
+        <div className="pi-template-list">{library.templates.map(template=><article className="pi-template-card" key={template.id}><div className="pi-actions"><button type="button" className={library.defaultId===template.id?'selected':''} aria-label={tr("默认模板 {0}", [template.name])} aria-pressed={library.defaultId===template.id} title={library.defaultId===template.id?tr("取消默认模板"):tr("新建时使用此模板")} disabled={busy} onClick={()=>void perform(()=>onSave({...library,defaultId:library.defaultId===template.id?null:template.id}))}>{library.defaultId===template.id?'★':'☆'}</button><strong>{template.name}</strong><span className="pi-spacer"/><small className="pi-muted">{tr("{0} 字段 · {1} 参数", [templateFields(template).length, Object.keys(template.values.options).length])}</small></div><div className="pi-actions"><button type="button" disabled={busy} onClick={()=>setLoading(template)}>{tr("载入")}</button><button type="button" disabled={busy} onClick={()=>edit(template)}>{tr("编辑模板")}</button><button type="button" disabled={busy} title={tr("沿用此模板选中的字段和参数, 使用当前构建配置的值更新; 保存前可以调整.")} onClick={()=>edit(template,true)}>{tr("用当前参数更新")}</button><button type="button" disabled={busy||library.templates.length>=20} onClick={()=>void perform(()=>onSave(putTemplate(library,duplicateTemplate(library,template,tr("Copy suffix")),false)))}>{tr("复制")}</button><button type="button" disabled={busy} aria-label={tr("删除模板 {0}", [template.name])} onClick={()=>setRemoving(template)}>{tr("删除")}</button></div></article>)}{!library.templates.length&&<div className="pi-empty">{tr("暂无参数模板")}</div>}</div>
+      </>}
+    </Modal>
+    {editor&&listEditing&&<OptionValuesEditor definition={listEditing} values={optionList(editor.config,listEditing.key)} platform={editor.config.platform} sdk={sdk} onClose={()=>setListEditing(null)} onSave={values=>{option(listEditing.key,values.length?values:undefined);setListEditing(null);}}/>}
+    {loading&&<Modal title={tr("载入模板「{0}」?", [loading.name])} onClose={()=>setLoading(null)} footer={<><button type="button" onClick={()=>setLoading(null)}>{tr("取消")}</button><button type="button" className="primary" onClick={()=>onLoad(loading)}>{tr("载入模板")}</button></>}><span title={tr("只覆盖模板保存的字段; 其他参数及未包含的入口文件保持不变. 载入后的参数仍可临时修改.")}>{tr("覆盖模板中的 {0} 个字段和 {1} 个参数", [templateFields(loading).length, Object.keys(loading.values.options).length])}</span></Modal>}
+    {removing&&<Modal title={tr("删除模板「{0}」?", [removing.name])} onClose={()=>{if(!busy)setRemoving(null);}} footer={<><button type="button" disabled={busy} onClick={()=>setRemoving(null)}>{tr("取消")}</button><button type="button" disabled={busy} onClick={()=>void perform(async()=>{await onSave(removeTemplate(library,removing.id));setRemoving(null);})}>{tr("删除")}</button></>}><span>{tr("当前构建参数不会改变.")}</span></Modal>}
+  </>;
+}

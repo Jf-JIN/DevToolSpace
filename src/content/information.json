@@ -1,0 +1,6 @@
+{
+  "name": "DevToolSpace",
+  "description": "开发与部署工作台",
+  "facts": [],
+  "sections": [{"title":"更新信息","icon":"history","format":"markdown","content":"**0.1.0**\n\n项目与流程编排、脚本编辑、彩色终端、服务器管理、运行记录、模板与扩展模块. "}]
+}

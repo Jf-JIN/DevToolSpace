@@ -1,0 +1,30 @@
+[
+    {
+        "name": "ui.navigation",
+        "reason": "显示工具入口"
+    },
+    {
+        "name": "ui.window",
+        "reason": "打开独立工具窗口"
+    },
+    {
+        "name": "ui.clipboard",
+        "reason": "复制计算结果"
+    },
+    {
+        "name": "ui.dialogs",
+        "reason": "导出用户选择的结果"
+    },
+    {
+        "name": "storage",
+        "reason": "保存非敏感偏好与模板名称"
+    },
+    {
+        "name": "storage.secrets",
+        "reason": "通过系统凭据库保护密钥模板，跨重启自动恢复"
+    },
+    {
+        "name": "compute.local",
+        "reason": "使用隔离 Worker 和 WebAssembly 在本地计算，支持取消"
+    }
+]

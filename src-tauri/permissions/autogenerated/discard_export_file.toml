@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-discard-export-file"
+description = "Enables the discard_export_file command without any pre-configured scope."
+commands.allow = ["discard_export_file"]
+
+[[permission]]
+identifier = "deny-discard-export-file"
+description = "Denies the discard_export_file command without any pre-configured scope."
+commands.deny = ["discard_export_file"]

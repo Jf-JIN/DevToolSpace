@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-list-language-packs"
+description = "Enables the list_language_packs command without any pre-configured scope."
+commands.allow = ["list_language_packs"]
+
+[[permission]]
+identifier = "deny-list-language-packs"
+description = "Denies the list_language_packs command without any pre-configured scope."
+commands.deny = ["list_language_packs"]

@@ -1,0 +1,17 @@
+import { t as tr } from "../../i18n";
+import { useState } from 'react';
+import { api } from '../../api/client';
+import { useWorkspace } from '../../stores/WorkspaceStore';
+import { Modal } from '../../components/Modal';
+import { Help } from '../../components/Fields';
+import { Icon } from '../../components/Icon';
+import type { Workspace } from '../../types';
+import { errorText } from '../../utils/format';
+export function ImportWorkspaceDialog({ onClose }: { onClose: () => void }) {
+  const store = useWorkspace(); const [text, setText] = useState(''); const [filename, setFilename] = useState('');
+  const [busy, setBusy] = useState(false); const [error, setError] = useState(''); const [preview, setPreview] = useState<Workspace | null>(null);
+  async function check(value: string) { setBusy(true); setError(''); try { setPreview(await api.validateImport(value)); } catch (reason) { setPreview(null); setError(errorText(reason)); } finally { setBusy(false); } }
+  async function pick() { setBusy(true); setError(''); try { const file = await api.readText(); if (file) { setFilename(file.path); setText(file.contents); setPreview(await api.validateImport(file.contents)); } } catch (reason) { setPreview(null); setError(errorText(reason)); } finally { setBusy(false); } }
+  const existing = new Set(store.workspace!.projects.map(p => p.project_id)); const incoming = new Set(preview?.projects.map(p => p.project_id));
+  return <Modal title={tr("Import workspace")} onClose={() => { if (!busy) onClose(); }} wide><div className="modal-body"><div className="section-toolbar"><button className="button" disabled={busy} onClick={() => void pick()}><Icon name="folder" size={15} />{tr("Select configuration file")}</button><span className="muted ellipsis" title={filename}>{filename.split(/[\\/]/).pop()}</span><Help text={tr("Importing a workspace replaces the entire draft. To append projects, flows or steps, use the corresponding File menu command.")} /></div><details><summary>{tr("Paste JSON")}</summary><textarea className="exchange-paste" aria-label={tr("Workspace JSON")} value={text} onChange={e => { setText(e.target.value); setPreview(null); }} /><button className="button small" disabled={busy || !text.trim()} onClick={() => void check(text)}>{tr("Validate and preview")}</button></details>{preview && <><div className="preview-summary"><div><span>{tr("Add project")}</span><strong>{preview.projects.filter(p => !existing.has(p.project_id)).length}</strong></div><div><span>{tr("Replace projects")}</span><strong>{preview.projects.filter(p => existing.has(p.project_id)).length}</strong></div><div><span>{tr("Remove project")}</span><strong>{store.workspace!.projects.filter(p => !incoming.has(p.project_id)).length}</strong></div></div><div className="import-project-list">{preview.projects.map(p => <div key={p.project_id}><Icon name="projects" /><strong>{p.name}</strong><span className="muted">{p.flows.length} {tr("Flows")}</span></div>)}</div>{store.dirty && <div className="notice notice-error" role="alert">{tr("Loading will replace unsaved edits.")}</div>}</>}{error && <div className="notice notice-error" role="alert">{error}</div>}</div><div className="modal-footer"><button className="button" disabled={busy} onClick={onClose}>{tr("Cancel")}</button><button className="button primary" disabled={!preview || busy} onClick={() => { store.replaceDraft(preview!); onClose(); }}>{tr("Replace current draft")}</button></div></Modal>;
+}

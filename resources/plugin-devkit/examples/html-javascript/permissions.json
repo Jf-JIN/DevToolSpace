@@ -1,0 +1,6 @@
+[
+  { "name": "ui.navigation", "reason": "Show the command editor in the right tool rail." },
+  { "name": "ui.clipboard", "reason": "Copy a command only when you click Copy." },
+  { "name": "ui.window", "reason": "Open this editor in a separate window." },
+  { "name": "storage", "reason": "Remember this plugin's draft command." }
+]

@@ -1,0 +1,2 @@
+export const PLUGIN_THEME_KEYS = ['--page', '--surface', '--text', '--muted', '--line', '--accent', '--terminal', '--font-body', '--font-h1', '--font-h2', '--font-label', '--font-caption', '--font-code', 'color-scheme'];
+export function readPluginTheme() { const styles = getComputedStyle(document.documentElement); return Object.fromEntries(PLUGIN_THEME_KEYS.map(name => [name, styles.getPropertyValue(name).trim()])); }
