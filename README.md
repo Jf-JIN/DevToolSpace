@@ -10,6 +10,8 @@ Windows · Linux &nbsp; / &nbsp; Tauri 2 · Rust · React
 
 [特性](#features) · [操作对比](#comparison) · [下载](#download) · [快速开始](#getting-started) · [插件](#plugins) · [源码构建](#build)
 
+[English](/README-en.md)
+
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="resources/readme/screenshot-light.png">
   <img src="resources/readme/screenshot-light.png" alt="DevToolSpace 执行流程界面：项目列表、构建与部署步骤、脚本编辑器和执行配置。">
